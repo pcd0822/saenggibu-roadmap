@@ -1,0 +1,101 @@
+import { useEffect } from 'react'
+import { useApp } from './store'
+import { Sidebar } from './components/Sidebar'
+import { TopBar } from './components/TopBar'
+import { EvidencePanel } from './components/EvidencePanel'
+import { SettingsDialog } from './components/SettingsDialog'
+import { Diagnose } from './screens/Diagnose'
+import { Analyze } from './screens/Analyze'
+import { Counsel } from './screens/Counsel'
+import { Content } from './screens/Content'
+import { STEPS } from '@shared/types'
+
+export function App(): React.JSX.Element {
+  const { init, step, detail, settings, panelOpen, toast, settingsOpen } = useApp()
+
+  useEffect(() => {
+    void init()
+  }, [init])
+
+  // 키보드: Ctrl+1~4 단계, Ctrl+K 학생 검색, ↑↓ 학생 이동(입력 칸 밖에서)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent): void => {
+      const st = useApp.getState()
+      if (e.ctrlKey && e.key >= '1' && e.key <= '4') {
+        e.preventDefault()
+        st.setStep(STEPS[Number(e.key) - 1].key)
+      } else if (e.ctrlKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        document.getElementById('student-search')?.focus()
+      } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !isTyping(e.target)) {
+        const list = filtered(st.students, st.query)
+        const i = list.findIndex((s) => s.id === st.selectedId)
+        const next = list[i + (e.key === 'ArrowDown' ? 1 : -1)]
+        if (next) {
+          e.preventDefault()
+          void st.select(next.id)
+        }
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  if (!settings) return <div className="boot">불러오는 중</div>
+
+  return (
+    <div className={'shell' + (panelOpen ? ' with-panel' : '')}>
+      <Sidebar />
+      <div className="main">
+        <TopBar />
+        <main className="content" aria-live="polite">
+          {!detail ? (
+            <EmptyStudents />
+          ) : step === 'diagnose' ? (
+            <Diagnose />
+          ) : step === 'analyze' ? (
+            <Analyze />
+          ) : step === 'counsel' ? (
+            <Counsel />
+          ) : (
+            <Content />
+          )}
+        </main>
+      </div>
+      {panelOpen && <EvidencePanel />}
+      {settingsOpen && <SettingsDialog />}
+      <div className="toast-zone" role="status">
+        {toast && <div className="toast">{toast}</div>}
+      </div>
+    </div>
+  )
+}
+
+function EmptyStudents(): React.JSX.Element {
+  const { updateSettings, settings } = useApp()
+  return (
+    <section className="empty">
+      <h2>학생이 없습니다</h2>
+      <p>컨설팅 PDF를 가져오거나, 연구용 시연 모드로 가상 학생을 불러오세요.</p>
+      <div className="row">
+        <button className="btn" disabled title="가져오기 기능은 다음 단계에서 열립니다">
+          PDF 가져오기
+        </button>
+        {!settings?.demoMode && (
+          <button className="btn primary" onClick={() => void updateSettings({ demoMode: true })}>
+            가상 학생 불러오기
+          </button>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export function filtered<T extends { alias: string; hopeCareer: string }>(list: T[], q: string): T[] {
+  const s = q.trim()
+  return s ? list.filter((x) => x.alias.includes(s) || x.hopeCareer.includes(s)) : list
+}
+
+function isTyping(t: EventTarget | null): boolean {
+  return t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement
+}

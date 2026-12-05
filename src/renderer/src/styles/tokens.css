@@ -1,0 +1,36 @@
+/* 디자인 토큰 — 정본은 docs/DESIGN.md. 색을 새로 넣지 말고 여기 값만 조정한다. */
+:root {
+  /* 바탕과 면 */
+  --bg: #fbfaf7;          /* 따뜻한 흰색 */
+  --surface: #ffffff;
+  --sunk: #f4f2ed;        /* 기준 시점 이후 칸, 표 머리 */
+  --line: #e4e1da;
+  --line-strong: #cfcac0;
+
+  /* 글자(먹색 계열) */
+  --ink: #24272b;
+  --ink-2: #4f5358;
+  --ink-3: #6f7276;       /* 보조 글자 최소값 — 이보다 옅게 쓰지 않는다(AA) */
+
+  /* 포인트 하나: 칠판 녹색. 3개 역량은 명도 3단으로 구분 */
+  --accent: #2e5e4e;
+  --accent-2: #6c9384;
+  --accent-3: #b5ccc3;
+  --accent-wash: #edf3f0;
+
+  /* 상태(채도 낮춤, 최소한만) */
+  --warn: #8d6219;
+  --danger: #9b3d33;
+
+  /* 글자 크기 단계 */
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+
+  --radius: 4px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+}
