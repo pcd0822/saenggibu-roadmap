@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { DOC_KINDS, type DocKind, type DocRow, type IndexProgress, type SearchHit } from '@shared/types'
 import { useApp } from '../store'
 import { AskPanel } from '../components/AskPanel'
+import { CutoffReview } from '../components/CutoffReview'
 
 const KIND_LABEL: Record<DocKind, string> = { 입결: '입결', 전형: '모집요강·전형', 평가기준: '평가기준·컨설팅', 기재요령: '기재요령', 기타: '기타' }
 
@@ -204,6 +205,7 @@ export function Library(): React.JSX.Element {
         )}
       </section>
 
+      <CutoffReview />
       <section className="block">
         <h2 className="block-title">자료에 묻기</h2>
         <AskPanel withStudent={false} placeholder="예: 2027 학생부종합 활동우수형의 서류 평가 요소는 무엇입니까?" />

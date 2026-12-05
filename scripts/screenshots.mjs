@@ -110,6 +110,34 @@ try {
   await win.click('.table.items .link-btn.small >> nth=2')
   await win.evaluate(() => document.querySelector('.history')?.scrollIntoView({ block: 'end' }))
   await shot('17-competency-history')
+
+  // 입결 확인: 자료에서 뽑고, 소프트웨어·컴퓨터 줄만 확인한다(나머지는 미확인으로 남김)
+  await win.click('.side-link >> text=자료 폴더')
+  await win.click('.cutoff-review .btn >> text=입결 자료에서 뽑기')
+  await win.waitForSelector('.edit-table.cutoffs tbody tr td input[type=checkbox]')
+  await win.fill('.cutoff-review input.field', '컴퓨터')
+  await win.click('.edit-table.cutoffs thead input[type=checkbox]')
+  await win.click('.cutoff-review .btn.primary')
+  await win.fill('.cutoff-review input.field', '')
+  await win.evaluate(() => document.querySelector('.cutoff-review')?.scrollIntoView())
+  await shot('18-cutoff-review')
+
+  // 설계: 성적 상승형 학생C, 기준 시점 2학년 2학기
+  await win.click('.student-row >> text=학생C')
+  await win.selectOption('.asof select', '4')
+  await win.keyboard.press('Control+2')
+  await win.click('.tab >> nth=2')
+  await win.waitForSelector('.ideas .idea')
+  await shot('19-design')
+  await win.evaluate(() => document.querySelector('.positions')?.scrollIntoView({ block: 'center' }))
+  await shot('20-design-positions')
+
+  // 로드맵: 담을 거리 두 개를 담는다
+  await win.click('.tab >> nth=3')
+  await win.click('.pool .btn >> nth=0')
+  await win.click('.pool .btn >> nth=0')
+  await win.waitForSelector('.rm-card')
+  await shot('21-roadmap')
 } finally {
   await app.close()
   rmSync(dataDir, { recursive: true, force: true })

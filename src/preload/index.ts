@@ -6,6 +6,8 @@ import type { CsvGrade } from '../core/csv'
 import type { AssessRow, AiStoryMeta } from '../main/assess'
 import type { Link } from '../core/storyline'
 import type { Level } from '../core/competency'
+import type { CutoffRow } from '../core/position'
+import type { RoadmapItem } from '../main/roadmap'
 import type { AgentAnswer, DocRow, IndexProgress, SearchHit, SendPreview, Settings, StudentDetail, StudentSummary } from '@shared/types'
 
 const api = {
@@ -57,7 +59,18 @@ const api = {
   revertLevel: (a: { studentId: number; asOf: number; item: string; level: Level }): Promise<AssessRow[]> => ipcRenderer.invoke('assess:revert', a),
   previewAnalysis: (studentId: number, asOf: number): Promise<{ provider: string; model: string; system: string; user: string; replaced: { token: string; kind: string }[] } | null> => ipcRenderer.invoke('analysis:previewAi', studentId, asOf),
   runAnalysis: (studentId: number, asOf: number): Promise<{ ok: boolean; error?: string; links?: number; items?: number; dropped?: number }> => ipcRenderer.invoke('analysis:runAi', studentId, asOf),
-  cancelAnalysis: (): Promise<void> => ipcRenderer.invoke('analysis:cancel')
+  cancelAnalysis: (): Promise<void> => ipcRenderer.invoke('analysis:cancel'),
+
+  // 설계·로드맵
+  refreshCutoffs: (): Promise<{ added: number; kept: number; notes: string[] }> => ipcRenderer.invoke('cutoffs:refresh'),
+  listCutoffs: (f: { university?: string; department?: string; verifiedOnly?: boolean }): Promise<CutoffRow[]> => ipcRenderer.invoke('cutoffs:list', f),
+  updateCutoff: (id: number, patch: Partial<Omit<CutoffRow, 'id' | 'source'>>): Promise<void> => ipcRenderer.invoke('cutoffs:update', id, patch),
+  verifyCutoffs: (ids: number[], v: boolean): Promise<void> => ipcRenderer.invoke('cutoffs:verifyMany', ids, v),
+  checkRules: (words: string[]): Promise<{ noDocs: boolean; hits: (SearchHit & { word: string })[] }> => ipcRenderer.invoke('plan:checkRules', words),
+  listRoadmap: (sid: number): Promise<RoadmapItem[]> => ipcRenderer.invoke('roadmap:list', sid),
+  addRoadmap: (sid: number, item: Omit<RoadmapItem, 'id' | 'sort'>): Promise<RoadmapItem[]> => ipcRenderer.invoke('roadmap:add', sid, item),
+  updateRoadmap: (sid: number, id: number, patch: Partial<RoadmapItem>): Promise<RoadmapItem[]> => ipcRenderer.invoke('roadmap:update', sid, id, patch),
+  deleteRoadmap: (sid: number, id: number): Promise<RoadmapItem[]> => ipcRenderer.invoke('roadmap:delete', sid, id)
 }
 
 export type Api = typeof api
