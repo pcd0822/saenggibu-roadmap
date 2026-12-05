@@ -1,4 +1,5 @@
 // 앱 전체가 함께 쓰는 데이터 형식. main(DB)·renderer(화면)·core(계산)가 이 정의를 공유한다.
+import type { DocTemplates } from './templates'
 
 /** 생기부 영역. 컨설팅 PDF(생기부ON) 표기를 따른다. */
 export const AREAS = ['교과세특', '자율', '동아리', '진로', '행동특성'] as const
@@ -111,6 +112,7 @@ export interface Settings {
   aiModel: string // 비우면 공급자 기본값
   ollamaUrl: string
   maskWords: string[] // 가명 처리에 더할 낱말(학교명·교사명 등). 로컬에만 저장
+  docTemplates: Partial<DocTemplates> | null // 가이드북·학습지·상담 카드 문구(비우면 기본값)
 }
 
 export type AiProvider = 'none' | 'claude' | 'gemini' | 'ollama'
@@ -131,7 +133,8 @@ export const DEFAULT_SETTINGS: Settings = {
   aiProvider: 'none',
   aiModel: '',
   ollamaUrl: 'http://127.0.0.1:11434', // 포트 번호 — check-data: 허용
-  maskWords: []
+  maskWords: [],
+  docTemplates: null
 }
 
 /** 근거 보기 패널에 띄울 항목 */

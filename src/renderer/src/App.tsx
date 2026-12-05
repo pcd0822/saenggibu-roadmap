@@ -79,7 +79,16 @@ export function App(): React.JSX.Element {
       {panelOpen && view !== 'editor' && <EvidencePanel />}
       {settingsOpen && <SettingsDialog />}
       <div className="toast-zone" role="status">
-        {toast && <div className="toast">{toast}</div>}
+        {toast && (
+          <div className="toast">
+            {toast.msg}
+            {toast.action && (
+              <button className="toast-act" onClick={toast.action.run}>
+                {toast.action.label}
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </div>
   )

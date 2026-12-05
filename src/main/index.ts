@@ -13,6 +13,7 @@ import { registerAgentIpc } from './agentIpc'
 import { registerStudentIpc } from './studentIpc'
 import { registerAnalysisIpc } from './analysisIpc'
 import { registerPlanIpc } from './planIpc'
+import { registerExportIpc } from './exportIpc'
 import { initSecrets } from './secrets'
 
 // 시험·화면 캡처는 SGB_DATA_DIR 로 앱 데이터 폴더를 따로 둔다(사용자 데이터와 섞지 않음).
@@ -91,6 +92,7 @@ app.whenReady().then(() => {
   registerStudentIpc(db)
   registerAnalysisIpc(db)
   registerPlanIpc(db)
+  registerExportIpc(db, () => mainWin)
   createWindow()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

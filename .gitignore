@@ -20,6 +20,8 @@ release/
 *.db-wal
 *.db-shm
 *.srbak
+*.pptx
+*.ppt
 
 # 개발 PC의 볼트 경로가 든 선별 목록
 reference-manifest.md

@@ -27,7 +27,7 @@ interface AppState {
   evidence: Evidence | null
   panelOpen: boolean
   settingsOpen: boolean
-  toast: string | null
+  toast: { msg: string; action?: { label: string; run: () => void } } | null
   editor: EditorInit | null
   analysis: AnalysisState | null
 
@@ -43,7 +43,7 @@ interface AppState {
   openSettings: (open: boolean) => void
   updateSettings: (patch: Partial<Settings>) => Promise<void>
   refreshSettings: () => Promise<void>
-  notify: (msg: string) => void
+  notify: (msg: string, action?: { label: string; run: () => void }) => void
   openEditor: (e: EditorInit) => void
   closeEditor: (savedId?: number) => Promise<void>
   importPdf: (file?: File) => Promise<void>
@@ -111,10 +111,10 @@ export const useApp = create<AppState>((set, get) => ({
 
   refreshSettings: async () => set({ settings: await window.api.getSettings() }),
 
-  notify: (msg) => {
+  notify: (msg, action) => {
     clearTimeout(toastTimer)
-    set({ toast: msg })
-    toastTimer = setTimeout(() => set({ toast: null }), 2000)
+    set({ toast: { msg, action } })
+    toastTimer = setTimeout(() => set({ toast: null }), action ? 6000 : 2000)
   },
 
   openEditor: (editor) => set({ editor, view: 'editor', evidence: null }),

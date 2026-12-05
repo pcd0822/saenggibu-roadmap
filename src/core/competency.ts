@@ -62,7 +62,7 @@ export function suggestItems(records: RecordRow[], grades: GradeRow[], courses: 
   }
 
   // 진로역량
-  const related = courses.filter((c) => cw.subjects.some((s) => c.subject.replace(/\s/g, '') === s.replace(/\s/g, '')))
+  const related = [...new Map(courses.filter((c) => cw.subjects.some((s) => c.subject.replace(/\s/g, '') === s.replace(/\s/g, ''))).map((c) => [c.subject.replace(/\s/g, ''), c])).values()] // 같은 과목은 한 번만
   push(
     'career',
     '전공 관련 교과 이수 노력',

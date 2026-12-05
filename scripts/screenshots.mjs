@@ -138,6 +138,47 @@ try {
   await win.click('.pool .btn >> nth=0')
   await win.waitForSelector('.rm-card')
   await shot('21-roadmap')
+
+  // 상담: 일지 하나를 쓰고 상담 카드를 PDF 로 저장(저장 창은 내보낼 폴더로 대신)
+  const exportDir = process.argv[4] ?? dataDir
+  await app.evaluate(({ dialog }, dir) => {
+    dialog.showSaveDialog = async (a, b) => {
+      const name = String((b ?? a).defaultPath).split(/[\\/]/).pop()
+      return { canceled: false, filePath: dir + '/' + name }
+    }
+  }, exportDir)
+  await win.keyboard.press('Control+3')
+  await win.waitForSelector('.counsel-grid iframe')
+  await win.click('.counsel-log .btn >> text=새 일지')
+  await win.fill('.log-form textarea >> nth=0', '정보 과목에서 정렬 알고리즘 비교가 가장 재미있었다고 함. 수학 성적이 오른 까닭은 문제 풀이 기록장.')
+  await win.fill('.log-form textarea >> nth=1', '3학년 1학기 인공지능 수학에서 탐구 하나 진행')
+  await win.fill('.log-form textarea >> nth=2', ['관련 도서 한 권 고르기', '탐구 질문 한 문장으로 쓰기'].join('\n'))
+  await win.click('.log-links .check >> nth=0')
+  await win.click('.log-form .btn.primary')
+  await win.waitForSelector('.log-list li')
+  await win.waitForTimeout(400)
+  await shot('22-counsel')
+  await win.click('.counsel-grid .btn.primary >> text=PDF로 저장')
+  await win.waitForSelector('.toast-act')
+
+  // 콘텐츠: 가이드북 PDF·PPTX, 학습지 PDF, 문구 고치기
+  await win.keyboard.press('Control+4')
+  await win.waitForSelector('.content-main iframe')
+  await win.waitForTimeout(400)
+  await shot('23-guidebook')
+  await win.click('.content-bar .btn.primary')
+  await win.waitForSelector('.made li >> nth=1')
+  await win.click('.content-bar .btn >> text=PPTX로 저장')
+  await win.waitForSelector('.made li >> nth=2')
+  await win.click('.content-bar .seg button >> nth=1')
+  await win.waitForTimeout(400)
+  await shot('24-worksheet')
+  await win.click('.content-bar .btn.primary')
+  await win.waitForSelector('.made li >> nth=3')
+  await win.click('.content-bar .btn >> text=문구 고치기')
+  await win.waitForSelector('.modal.tmpl')
+  await shot('25-templates')
+  await win.keyboard.press('Escape')
 } finally {
   await app.close()
   rmSync(dataDir, { recursive: true, force: true })

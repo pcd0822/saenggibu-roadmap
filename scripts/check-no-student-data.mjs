@@ -8,7 +8,7 @@ const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclud
   .split('\0')
   .filter(Boolean)
 
-const BLOCKED_EXT = /\.(pdf|xlsx?|xlsm|csv|hwpx?|docx|db|sqlite3?|srbak)$/i
+const BLOCKED_EXT = /\.(pdf|xlsx?|xlsm|csv|hwpx?|docx|db|sqlite3?|srbak|pptx?)$/i
 const ALLOW_FILE = new Set(['scripts/check-no-student-data.mjs'])
 
 const RULES = [

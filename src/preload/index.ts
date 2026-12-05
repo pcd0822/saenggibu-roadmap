@@ -8,6 +8,8 @@ import type { Link } from '../core/storyline'
 import type { Level } from '../core/competency'
 import type { CutoffRow } from '../core/position'
 import type { RoadmapItem } from '../main/roadmap'
+import type { CounselLog } from '../main/counsel'
+import type { ExportReq } from '../main/exportIpc'
 import type { AgentAnswer, DocRow, IndexProgress, SearchHit, SendPreview, Settings, StudentDetail, StudentSummary } from '@shared/types'
 
 const api = {
@@ -70,7 +72,15 @@ const api = {
   listRoadmap: (sid: number): Promise<RoadmapItem[]> => ipcRenderer.invoke('roadmap:list', sid),
   addRoadmap: (sid: number, item: Omit<RoadmapItem, 'id' | 'sort'>): Promise<RoadmapItem[]> => ipcRenderer.invoke('roadmap:add', sid, item),
   updateRoadmap: (sid: number, id: number, patch: Partial<RoadmapItem>): Promise<RoadmapItem[]> => ipcRenderer.invoke('roadmap:update', sid, id, patch),
-  deleteRoadmap: (sid: number, id: number): Promise<RoadmapItem[]> => ipcRenderer.invoke('roadmap:delete', sid, id)
+  deleteRoadmap: (sid: number, id: number): Promise<RoadmapItem[]> => ipcRenderer.invoke('roadmap:delete', sid, id),
+
+  // 상담·콘텐츠
+  listLogs: (sid: number): Promise<CounselLog[]> => ipcRenderer.invoke('counsel:list', sid),
+  saveLog: (sid: number, log: Omit<CounselLog, 'id'> & { id?: number | null }): Promise<CounselLog[]> => ipcRenderer.invoke('counsel:save', sid, log),
+  deleteLog: (sid: number, id: number): Promise<CounselLog[]> => ipcRenderer.invoke('counsel:delete', sid, id),
+  exportDoc: (req: ExportReq): Promise<{ path: string } | null> => ipcRenderer.invoke('export:doc', req),
+  revealFile: (p: string): Promise<void> => ipcRenderer.invoke('export:reveal', p),
+  listDeliverables: (sid: number): Promise<{ id: number; kind: string; asOf: number; options: string; filePath: string; createdAt: string; exists: boolean }[]> => ipcRenderer.invoke('deliverables:list', sid)
 }
 
 export type Api = typeof api

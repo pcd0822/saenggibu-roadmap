@@ -44,6 +44,7 @@ export function suggestInquiries(records: RecordRow[], courses: CourseRow[], hop
   if (!ahead.length) ahead = courses.filter((c) => c.termIndex === asOf)
   const related = (s: string): boolean => cw.subjects.some((x) => x.replace(/\s/g, '') === s.replace(/\s/g, ''))
   ahead = [...ahead].sort((a, b) => Number(related(b.subject)) - Number(related(a.subject)) || a.termIndex - b.termIndex)
+  ahead = ahead.filter((c, i) => ahead.findIndex((x) => x.subject.replace(/\s/g, '') === c.subject.replace(/\s/g, '')) === i) // 과목마다 아이디어 하나
 
   // 출발점 후보: 진로 낱말이 든 기록 가운데 최근 것 우선
   const starts = recs
