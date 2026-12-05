@@ -1,0 +1,235 @@
+// 사용 설명서용 화면 캡처: 전체 화면과 부분(블록) 확대 캡처를 함께 만든다. 가상 데이터만 쓴다.
+// 사용: npm run build && node scripts/manual-shots.mjs <출력폴더> <내보낼 폴더>
+import { _electron as electron } from 'playwright'
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs'
+import { makeVirtualPdf } from './make-virtual-pdf.mjs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+
+const outDir = resolve(process.argv[2] ?? 'manual-shots')
+const exportDir = resolve(process.argv[3] ?? join(outDir, 'exports'))
+mkdirSync(outDir, { recursive: true })
+mkdirSync(exportDir, { recursive: true })
+const dataDir = mkdtempSync(join(tmpdir(), 'sgb-manual-'))
+
+const app = await electron.launch({ args: ['.'], env: { ...process.env, SGB_DATA_DIR: dataDir } })
+const errors = []
+try {
+  const win = await app.firstWindow()
+  win.on('pageerror', (e) => errors.push(String(e)))
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1440, 900))
+  await app.evaluate(({ dialog }, dir) => {
+    dialog.showSaveDialog = async (a, b) => {
+      const name = String((b ?? a).defaultPath).split(/[\\/]/).pop()
+      return { canceled: false, filePath: dir + '/' + name }
+    }
+  }, exportDir)
+  const wait = (ms = 300) => win.waitForTimeout(ms)
+  const full = async (name) => {
+    await wait()
+    await win.screenshot({ path: join(outDir, `${name}.png`) })
+    console.log('전체', name)
+  }
+  // 부분 캡처에는 알림이 겹치지 않게 감춘다(알림 자체를 찍을 때만 보인다)
+  await win.addStyleTag({ content: 'body.shot-hide-toast .toast-zone { visibility: hidden !important; }' })
+  const toasts = (show) => win.evaluate((v) => document.body.classList.toggle('shot-hide-toast', !v), show)
+  await toasts(false)
+  const part = async (locator, name) => {
+    await locator.scrollIntoViewIfNeeded()
+    await wait()
+    await locator.screenshot({ path: join(outDir, `${name}.png`) })
+    console.log('부분', name)
+  }
+  const block = (title) => win.locator('.block').filter({ has: win.locator('.block-title', { hasText: title }) }).first()
+  const setting = (title) => win.locator('.setting').filter({ has: win.locator('h3', { hasText: title }) }).first()
+  const closePanel = async () => {
+    if (await win.locator('[aria-label="근거 보기 닫기"]').count()) await win.click('[aria-label="근거 보기 닫기"]')
+  }
+
+  // 1. 처음 켜기
+  await win.waitForSelector('.dialog[open]')
+  await win.click('.dialog .btn >> text=시연용 가상 자료 쓰기')
+  await full('m01-first-run')
+  await part(win.locator('.dialog[open]'), 'm02-first-run-dialog')
+  await win.click('.dialog-foot .btn.primary')
+  await win.waitForSelector('.student-row.selected')
+
+  // 2. 화면 구성
+  await full('m03-main')
+  await part(win.locator('.sidebar'), 'm04-sidebar')
+  await part(win.locator('.topbar'), 'm05-topbar')
+  await win.keyboard.press('Control+k')
+  await win.keyboard.type('간호')
+  await part(win.locator('.sidebar'), 'm06-search')
+  await win.keyboard.press('Control+a')
+  await win.keyboard.press('Backspace')
+
+  // 3. 진단
+  await part(block('한 장 요약'), 'm07-summary')
+  await part(block('학기별 성적 추이'), 'm08-trend')
+  await part(block('이수 과목'), 'm09-courses')
+  await part(block('영역별 기록 분량'), 'm10-volume')
+
+  // 4. PDF 가져오기(가상 PDF)
+  const seed = JSON.parse(readFileSync('sample-data/virtual-students.json', 'utf8')).students
+  const pdfPath = join(dataDir, '가상_컨설팅.pdf')
+  writeFileSync(pdfPath, await makeVirtualPdf(seed.find((x) => x.alias === '학생C')))
+  await app.evaluate(({ dialog }, p) => {
+    dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [p] })
+  }, pdfPath)
+  await win.click('.side-link >> text=PDF 가져오기')
+  await win.waitForSelector('.editor')
+  await full('m11-import-basic')
+  if (await win.locator('.editor .notes').count()) await part(win.locator('.editor .notes').first(), 'm12-import-notes')
+  await win.click('.editor .tab >> nth=1')
+  await full('m13-import-records')
+  await win.click('.editor .tab >> nth=2')
+  await full('m14-import-grades')
+  await win.click('.editor .tab >> nth=0')
+  await win.fill('.form-grid input >> nth=1', '소프트웨어 개발자')
+  await win.click('.editor-head .btn.primary')
+  await win.waitForSelector('.editor', { state: 'detached' })
+
+  // 5. 기록 연결도(학생E)
+  await win.click('.student-row >> text=학생E')
+  await win.keyboard.press('Control+2')
+  await win.click('.tab >> nth=0')
+  await win.waitForSelector('.sm-links path.lk')
+  await full('m15-storymap')
+  await win.hover('.piece >> nth=3')
+  await part(win.locator('.storymap'), 'm16-storymap-hover')
+  await win.click('.piece >> nth=3')
+  await win.waitForSelector('.storymap.has-sel')
+  await win.mouse.move(5, 5)
+  await full('m17-storymap-select')
+  await part(win.locator('.sm-selbar'), 'm18-selbar')
+  await win.keyboard.press('Escape')
+  await win.evaluate(() => document.querySelector('.sm-links .lk-hit')?.dispatchEvent(new MouseEvent('click', { bubbles: true })))
+  await win.mouse.move(5, 5)
+  await part(win.locator('.panel'), 'm19-link-evidence')
+  await part(win.locator('.legend'), 'm20-legend')
+
+  // 6. 3개 역량 진단
+  await win.click('.tab >> nth=1')
+  await part(block('3축 비교'), 'm21-radar')
+  await part(block('강점과 보완할 점'), 'm22-strengths')
+  const lv = win.locator('select.level').nth(2)
+  await lv.selectOption((await lv.inputValue()) === '보완' ? '보통' : '보완')
+  await win.fill('.pending-row input', '동아리 측정 기록을 1년 동안 이어 감')
+  await part(block('세부 항목'), 'm23-items-edit')
+  await win.click('.pending-row .btn.primary')
+  await win.click('.table.items .link-btn.small >> nth=2')
+  await part(win.locator('.history'), 'm24-history')
+
+  // 7. 자료 폴더·입결 확인
+  await closePanel()
+  await win.click('.side-link >> text=자료 폴더')
+  await win.waitForSelector('.docs tbody tr')
+  await full('m25-library')
+  await part(block('자료 점검'), 'm26-doc-check')
+  await part(block('자료 목록'), 'm27-doc-list')
+  await win.fill('.library input.grow', '활동우수형 서류')
+  await win.click('.library form.row .btn')
+  await win.click('.hit >> nth=0')
+  await part(block('자료 검색'), 'm28-search')
+  await part(block('자료에 묻기'), 'm29-ask')
+  await win.click('.cutoff-review .btn >> text=입결 자료에서 뽑기')
+  await win.waitForSelector('.edit-table.cutoffs tbody tr td input[type=checkbox]')
+  await part(block('입결 확인'), 'm30-cutoff-extracted')
+  await win.fill('.cutoff-review input.field', '컴퓨터')
+  await win.click('.edit-table.cutoffs thead input[type=checkbox]')
+  await win.click('.cutoff-review .btn.primary')
+  await win.fill('.cutoff-review input.field', '')
+  await part(block('입결 확인'), 'm31-cutoff-verified')
+
+  // 8. 과목·성적 맞춤 설계, 로드맵(학생C, 2학년 2학기까지)
+  await closePanel()
+  await win.click('.student-row >> text=학생C')
+  await win.selectOption('.asof select', '4')
+  await win.keyboard.press('Control+2')
+  await win.click('.tab >> nth=2')
+  await win.waitForSelector('.ideas .idea')
+  await full('m32-design')
+  await part(block('희망 진로 관련 과목'), 'm33-related')
+  await part(block('탐구활동 아이디어'), 'm34-ideas')
+  await part(block('전형별 위치'), 'm35-positions')
+  await win.click('.tab >> nth=3')
+  await win.waitForSelector('.pool .btn')
+  await part(block('담을 거리'), 'm36-pool')
+  await win.click('.pool .btn >> nth=0')
+  await win.click('.pool .btn >> nth=0')
+  await win.waitForSelector('.rm-card')
+  await full('m37-roadmap')
+  await part(block('학기별 로드맵'), 'm38-roadmap-board')
+
+  // 9. 상담
+  await closePanel()
+  await win.keyboard.press('Control+3')
+  await win.waitForSelector('.counsel-grid iframe')
+  await wait(500)
+  await full('m39-counsel')
+  await win.click('.counsel-log .btn >> text=새 일지')
+  await win.fill('.log-form textarea >> nth=0', '정보 과목에서 정렬 알고리즘 비교가 가장 재미있었다고 함. 수학 성적이 오른 까닭은 문제 풀이 기록장.')
+  await win.fill('.log-form textarea >> nth=1', '3학년 1학기 인공지능 수학에서 탐구 하나 진행')
+  await win.fill('.log-form textarea >> nth=2', ['관련 도서 한 권 고르기', '탐구 질문 한 문장으로 쓰기'].join('\n'))
+  await win.click('.log-links .check >> nth=0')
+  await part(win.locator('.counsel-log'), 'm40-log-form')
+  await win.click('.log-form .btn.primary')
+  await win.waitForSelector('.log-list li')
+  await part(win.locator('.counsel-log'), 'm41-log-list')
+  await toasts(true)
+  await win.click('.counsel-grid .btn.primary >> text=PDF로 저장')
+  await win.waitForSelector('.toast-act')
+  await part(win.locator('.toast'), 'm42-toast')
+  await toasts(false)
+
+  // 10. 콘텐츠
+  await win.keyboard.press('Control+4')
+  await win.waitForSelector('.content-main iframe')
+  await wait(500)
+  await full('m43-guidebook')
+  await part(win.locator('.content-bar'), 'm44-content-bar')
+  await win.click('.content-bar .btn.primary')
+  await win.waitForSelector('.made li >> nth=1')
+  await win.click('.content-bar .btn >> text=PPTX로 저장')
+  await win.waitForSelector('.made li >> nth=2')
+  await win.click('.content-bar .seg button >> nth=1')
+  await wait(500)
+  await full('m45-worksheet')
+  await win.click('.content-bar .btn.primary')
+  await win.waitForSelector('.made li >> nth=3')
+  await part(win.locator('.made'), 'm46-made')
+  await win.click('.content-bar .btn >> text=문구 고치기')
+  await win.waitForSelector('.modal.tmpl')
+  await part(win.locator('.modal.tmpl'), 'm47-templates')
+  await win.keyboard.press('Escape')
+
+  // 11. 설정
+  await win.click('.side-link >> text=설정')
+  await win.waitForSelector('.danger-zone')
+  await part(setting('자료 폴더'), 'm48-set-folder')
+  await part(setting('연구용 시연 모드'), 'm49-set-demo')
+  await win.click('.radios label >> nth=1')
+  await part(setting('AI 연결'), 'm50-set-ai')
+  await part(setting('화면 잠금 PIN'), 'm51-set-pin')
+  await part(setting('연구 기록'), 'm52-set-timing')
+  await part(setting('암호 백업과 되살리기'), 'm53-set-backup')
+  await part(win.locator('.danger-zone'), 'm54-set-wipe')
+  await win.click('.radios label >> nth=0')
+  await win.fill('.setting input[aria-label="새 PIN"]', '2468')
+  await win.click('.setting .btn >> text=PIN 정하기')
+  await win.waitForSelector('.setting .btn >> text=PIN 바꾸기')
+  await win.keyboard.press('Control+l')
+  await win.waitForSelector('.lock')
+  await full('m55-lock')
+  await win.fill('.lock input', '2468')
+  await win.click('.lock .btn')
+  await win.waitForSelector('.lock', { state: 'detached' })
+} finally {
+  await app.close()
+  rmSync(dataDir, { recursive: true, force: true })
+}
+if (errors.length) {
+  console.error('화면 오류:', errors)
+  process.exit(1)
+}
