@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useApp } from '../store'
+import { AiSettings } from './AiSettings'
 
 const FOLDERS = ['01_입결', '02_모집요강', '03_기재요령', '04_컨설팅자료', '05_기타']
 
@@ -24,7 +25,8 @@ export function SettingsDialog(): React.JSX.Element | null {
     const dir = await window.api.pickFolder()
     if (dir) {
       await updateSettings({ referenceFolder: dir })
-      notify('자료 폴더를 지정했습니다')
+      void window.api.folderChanged()
+      notify('자료 폴더를 지정했습니다. 자료를 읽는 중입니다')
     }
   }
 
@@ -107,11 +109,9 @@ export function SettingsDialog(): React.JSX.Element | null {
       <section className="setting">
         <h3>AI 연결</h3>
         <p className="hint">
-          Claude, Gemini, 로컬 모델 중 하나를 고르고 키를 넣는 곳입니다. 키는 운영체제 보안 저장소에 암호화해 둡니다. 가져오기, 성적 계산, 검색, 상담 일지, 내보내기는 AI 없이 됩니다.
+          Claude, Gemini, 이 PC 의 로컬 모델 가운데 하나를 고릅니다. 키는 운영체제 보안 저장소에 암호화해 두고 다시 꺼내 보이지 않습니다. AI 로 나가는 글은 언제나 가명 처리됩니다. 가져오기, 성적 계산, 검색, 상담 일지, 내보내기는 AI 없이 됩니다.
         </p>
-        <button className="btn" disabled>
-          AI 연결 설정 (준비 중)
-        </button>
+        <AiSettings />
       </section>
 
       <footer className="dialog-foot">

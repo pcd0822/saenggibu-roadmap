@@ -36,6 +36,8 @@ for (const f of files) {
   if (statSync(f).size > 2_000_000) continue
   const lines = readFileSync(f, 'utf8').split(/\r?\n/)
   lines.forEach((line, i) => {
+    // 규칙 자체(정규식)·포트 번호처럼 학생 정보가 아님이 분명한 줄은 끝에 'check-data: 허용' 주석을 단다
+    if (line.includes('check-data: 허용')) return
     for (const r of RULES) {
       if (r.only && !r.only.test(f)) continue
       for (const m of line.matchAll(r.re)) {

@@ -17,7 +17,7 @@ export function EvidencePanel(): React.JSX.Element {
         <div className="panel-body">
           <p className="panel-kind">{evidence.kind === 'record' ? '생기부 기록' : evidence.kind === 'doc' ? '자료 폴더' : '메모'}</p>
           <h3>{evidence.title}</h3>
-          <blockquote>{evidence.body}</blockquote>
+          <blockquote className={evidence.kind === 'doc' ? 'doc' : undefined}>{evidence.body}</blockquote>
           <dl className="meta">
             <dt>원문 위치</dt>
             <dd>{evidence.source ?? '자료에서 확인되지 않음'}</dd>

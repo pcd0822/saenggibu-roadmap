@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import type { Evidence, Settings, Step, StudentDetail, StudentSummary } from '@shared/types'
 
 export type AnalyzeTab = 'story' | 'competency' | 'design' | 'roadmap'
+export type View = 'student' | 'library'
 
 interface AppState {
   settings: Settings | null
@@ -11,6 +12,7 @@ interface AppState {
   asOf: number // 기준 시점(학기 순번 1~6)
   detail: StudentDetail | null
   step: Step
+  view: View
   analyzeTab: AnalyzeTab
   evidence: Evidence | null
   panelOpen: boolean
@@ -21,12 +23,14 @@ interface AppState {
   select: (id: number) => Promise<void>
   setAsOf: (asOf: number) => Promise<void>
   setStep: (s: Step) => void
+  setView: (v: View) => void
   setAnalyzeTab: (t: AnalyzeTab) => void
   setQuery: (q: string) => void
   showEvidence: (e: Evidence) => void
   togglePanel: (open?: boolean) => void
   openSettings: (open: boolean) => void
   updateSettings: (patch: Partial<Settings>) => Promise<void>
+  refreshSettings: () => Promise<void>
   notify: (msg: string) => void
 }
 
@@ -40,6 +44,7 @@ export const useApp = create<AppState>((set, get) => ({
   asOf: 6,
   detail: null,
   step: 'diagnose',
+  view: 'student',
   analyzeTab: 'story',
   evidence: null,
   panelOpen: true,
@@ -57,7 +62,7 @@ export const useApp = create<AppState>((set, get) => ({
     // 학생을 바꾸면 기준 시점은 그 학생의 마지막 기록 학기로 맞춘다
     const asOf = s && s.lastTermIndex > 0 ? s.lastTermIndex : 6
     const detail = await window.api.getStudent(id, asOf)
-    set({ selectedId: id, asOf, detail, evidence: null })
+    set({ selectedId: id, asOf, detail, evidence: null, view: 'student' })
   },
 
   setAsOf: async (asOf) => {
@@ -66,7 +71,8 @@ export const useApp = create<AppState>((set, get) => ({
     if (id != null) set({ detail: await window.api.getStudent(id, asOf) })
   },
 
-  setStep: (step) => set({ step }),
+  setStep: (step) => set({ step, view: 'student' }),
+  setView: (view) => set({ view }),
   setAnalyzeTab: (analyzeTab) => set({ analyzeTab }),
   setQuery: (query) => set({ query }),
   showEvidence: (evidence) => set({ evidence, panelOpen: true }),
@@ -83,6 +89,8 @@ export const useApp = create<AppState>((set, get) => ({
       else set({ selectedId: null, detail: null })
     }
   },
+
+  refreshSettings: async () => set({ settings: await window.api.getSettings() }),
 
   notify: (msg) => {
     clearTimeout(toastTimer)

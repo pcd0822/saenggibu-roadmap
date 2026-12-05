@@ -47,3 +47,6 @@
 - `package.json` 에 `"type": "module"` 을 넣지 않는다(electron-vite 가 main·preload 를 CommonJS 로 내야 sandbox preload 가 동작).
 - 긴 치환을 셸 heredoc 으로 넘기면 역슬래시가 사라진다. 정규식이 든 수정은 편집 도구로.
 - 커밋 메시지는 한국어로 짧게.
+- 자료 폴더 에이전트(`src/agent`): 읽기 `readers.ts`(md·txt·csv·xlsx·docx·pdf·hwpx, 무거운 부품은 동적 import) → 색인 `indexer.ts`(해시 증분, 폴더 감시 2초) → 검색 `library.ts`(세 글자 이상 FTS5, 두 글자 LIKE) → 도구 `tools.ts`(zod 검사) → 흐름 `agent.ts`(가명 처리 보장) → 공급자 `providers/`(Claude 공식 SDK·Gemini·Ollama 로컬 HTTP).
+- Claude 기본 모델은 `claude-opus-5-5`, 거절 대비 `fallbacks: 'default'`(Opus·Sonnet 만). 키는 `src/main/secrets.ts`(safeStorage)만 다룬다.
+- `check:data` 가 학생 정보가 아닌 줄(정규식 규칙, 포트 번호)을 잡으면 그 줄 끝에 `check-data: 허용` 주석을 단다. 시험 데이터의 학번·전화는 문자열을 이어 붙여 만든다.

@@ -44,6 +44,28 @@ try {
 
   await win.keyboard.press('Control+3')
   await shot('06-counsel')
+
+  // 자료 폴더: 저장소의 가상 자료 폴더를 지정하고 읽힌다
+  const ref = resolve('sample-data/reference')
+  await win.evaluate(async (dir) => {
+    await window.api.setSettings({ referenceFolder: dir })
+  }, ref)
+  await win.click('.side-link >> text=자료 폴더')
+  await win.evaluate(() => window.api.folderChanged())
+  await win.click('.side-link >> text=자료 폴더')
+  await win.waitForSelector('.docs tbody tr')
+  await shot('07-library')
+
+  await win.fill('.library input.grow', '활동우수형 서류')
+  await win.click('.library form.row .btn')
+  await win.click('.hit >> nth=0')
+  await shot('08-library-search')
+
+  await win.click('.side-link >> text=설정')
+  await win.waitForSelector('.dialog[open]')
+  await win.click('.radios label >> nth=1')
+  await win.evaluate(() => document.querySelector('.ai-settings')?.scrollIntoView())
+  await shot('09-settings-ai')
 } finally {
   await app.close()
   rmSync(dataDir, { recursive: true, force: true })

@@ -9,9 +9,10 @@ import { Analyze } from './screens/Analyze'
 import { Counsel } from './screens/Counsel'
 import { Content } from './screens/Content'
 import { STEPS } from '@shared/types'
+import { Library } from './screens/Library'
 
 export function App(): React.JSX.Element {
-  const { init, step, detail, settings, panelOpen, toast, settingsOpen } = useApp()
+  const { init, step, view, detail, settings, panelOpen, toast, settingsOpen } = useApp()
 
   useEffect(() => {
     void init()
@@ -47,9 +48,11 @@ export function App(): React.JSX.Element {
     <div className={'shell' + (panelOpen ? ' with-panel' : '')}>
       <Sidebar />
       <div className="main">
-        <TopBar />
+        {view === 'student' && <TopBar />}
         <main className="content" aria-live="polite">
-          {!detail ? (
+          {view === 'library' ? (
+            <Library />
+          ) : !detail ? (
             <EmptyStudents />
           ) : step === 'diagnose' ? (
             <Diagnose />

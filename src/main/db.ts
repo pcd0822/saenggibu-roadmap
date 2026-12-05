@@ -17,7 +17,7 @@ import type {
 } from '@shared/types'
 import { DEFAULT_SETTINGS } from '@shared/types'
 
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -138,7 +138,8 @@ CREATE TABLE IF NOT EXISTS docs (
   id INTEGER PRIMARY KEY,
   rel_path TEXT NOT NULL UNIQUE, hash TEXT NOT NULL, kind TEXT,
   year INTEGER, university TEXT, doc_type TEXT,
-  included INTEGER NOT NULL DEFAULT 1, indexed_at TEXT
+  included INTEGER NOT NULL DEFAULT 1, indexed_at TEXT,
+  pages INTEGER, error TEXT
 );
 
 CREATE TABLE IF NOT EXISTS chunks (
@@ -162,10 +163,20 @@ export function openDb(file: string): DatabaseSync {
   const db = new DatabaseSync(file)
   db.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL;')
   db.exec(SCHEMA)
+  migrate(db)
   const ins = db.prepare('INSERT OR IGNORE INTO terms(term_index, grade, semester) VALUES (?,?,?)')
   for (let i = 1; i <= 6; i++) ins.run(i, Math.ceil(i / 2), i % 2 === 1 ? 1 : 2)
   db.prepare("INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', ?)").run(String(SCHEMA_VERSION))
   return db
+}
+
+/** 예전 판 DB 에 새 열을 더한다(지우지 않음). */
+function migrate(db: DatabaseSync): void {
+  const cols = (t: string): string[] => (db.prepare(`PRAGMA table_info(${t})`).all() as { name: string }[]).map((c) => c.name)
+  const docs = cols('docs')
+  if (!docs.includes('pages')) db.exec('ALTER TABLE docs ADD COLUMN pages INTEGER')
+  if (!docs.includes('error')) db.exec('ALTER TABLE docs ADD COLUMN error TEXT')
+  db.prepare("INSERT INTO meta(key, value) VALUES ('schema_version', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(String(SCHEMA_VERSION))
 }
 
 // ---------- 설정 ----------

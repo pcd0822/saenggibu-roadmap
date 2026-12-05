@@ -9,11 +9,14 @@ import {
 } from './db'
 import seed from '../../sample-data/virtual-students.json'
 import type { Settings } from '@shared/types'
+import { registerAgentIpc } from './agentIpc'
+import { initSecrets } from './secrets'
 
 // 시험·화면 캡처는 SGB_DATA_DIR 로 앱 데이터 폴더를 따로 둔다(사용자 데이터와 섞지 않음).
 if (process.env.SGB_DATA_DIR) app.setPath('userData', process.env.SGB_DATA_DIR)
 
 let db: DatabaseSync
+let mainWin: BrowserWindow | null = null
 
 function ensureDemoData(): void {
   const s = getSettings(db)
@@ -40,6 +43,8 @@ function createWindow(): void {
       nodeIntegration: false
     }
   })
+  mainWin = win
+  win.on('closed', () => (mainWin = null))
   win.once('ready-to-show', () => win.show())
   // 외부 링크는 앱 안에서 열지 않는다
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -74,8 +79,10 @@ app.whenReady().then(() => {
   const dir = app.getPath('userData')
   mkdirSync(dir, { recursive: true })
   db = openDb(join(dir, 'saenggibu.db'))
+  initSecrets(dir)
   ensureDemoData()
   registerIpc()
+  registerAgentIpc(db, () => mainWin)
   createWindow()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

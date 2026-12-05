@@ -3,7 +3,7 @@ import { filtered } from '../App'
 import { termLabel } from '@shared/types'
 
 export function Sidebar(): React.JSX.Element {
-  const { students, query, setQuery, selectedId, select, openSettings, settings } = useApp()
+  const { students, query, setQuery, selectedId, select, openSettings, settings, view, setView } = useApp()
   const list = filtered(students, query)
 
   return (
@@ -31,8 +31,8 @@ export function Sidebar(): React.JSX.Element {
           <li key={s.id}>
             <button
               role="option"
-              aria-selected={s.id === selectedId}
-              className={'student-row' + (s.id === selectedId ? ' selected' : '')}
+              aria-selected={view === 'student' && s.id === selectedId}
+              className={'student-row' + (view === 'student' && s.id === selectedId ? ' selected' : '')}
               onClick={() => void select(s.id)}
             >
               <span className="alias">{s.alias}</span>
@@ -48,7 +48,7 @@ export function Sidebar(): React.JSX.Element {
         <button className="side-link" disabled title="가져오기 기능은 다음 단계에서 열립니다">
           PDF 가져오기
         </button>
-        <button className="side-link" onClick={() => openSettings(true)}>
+        <button className={'side-link' + (view === 'library' ? ' current' : '')} aria-current={view === 'library' ? 'page' : undefined} onClick={() => setView('library')}>
           자료 폴더{settings?.referenceFolder ? '' : ' (미지정)'}
         </button>
         <button className="side-link" onClick={() => openSettings(true)}>

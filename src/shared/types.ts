@@ -107,6 +107,17 @@ export interface Settings {
   lockMinutes: number // 0 이면 잠금 안 함
   showSendPreview: boolean
   onboarded: boolean
+  aiProvider: AiProvider
+  aiModel: string // 비우면 공급자 기본값
+  ollamaUrl: string
+  maskWords: string[] // 가명 처리에 더할 낱말(학교명·교사명 등). 로컬에만 저장
+}
+
+export type AiProvider = 'none' | 'claude' | 'gemini' | 'ollama'
+export const AI_MODELS: Record<Exclude<AiProvider, 'none'>, string[]> = {
+  claude: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'],
+  gemini: ['gemini-2.5-pro', 'gemini-2.5-flash'],
+  ollama: ['qwen3:8b', 'llama3.1:8b']
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -116,7 +127,11 @@ export const DEFAULT_SETTINGS: Settings = {
   roadmapCapPerTerm: 4,
   lockMinutes: 0,
   showSendPreview: true,
-  onboarded: false
+  onboarded: false,
+  aiProvider: 'none',
+  aiModel: '',
+  ollamaUrl: 'http://127.0.0.1:11434', // 포트 번호 — check-data: 허용
+  maskWords: []
 }
 
 /** 근거 보기 패널에 띄울 항목 */
@@ -125,4 +140,73 @@ export interface Evidence {
   body: string
   source: string | null
   kind: 'record' | 'doc' | 'note'
+}
+
+// ---------- 자료 폴더(M2) ----------
+export const DOC_KINDS = ['입결', '전형', '평가기준', '기재요령', '기타'] as const
+export type DocKind = (typeof DOC_KINDS)[number]
+
+export interface DocRow {
+  id: number
+  relPath: string
+  kind: DocKind
+  year: number | null
+  university: string | null
+  docType: string // 파일 형식(pdf·xlsx 등)
+  included: boolean
+  chunks: number
+  pages: number
+  indexedAt: string | null
+  error: string | null
+}
+
+export interface SearchHit {
+  chunkId: number
+  docId: number
+  relPath: string
+  page: string | null
+  snippet: string
+  kind: DocKind
+  year: number | null
+}
+
+export interface IndexProgress {
+  running: boolean
+  done: number
+  total: number
+  current: string | null
+  added: number
+  updated: number
+  removed: number
+  failed: number
+}
+
+/** AI 답에 붙는 근거. 파일명·쪽 또는 학생 기록 위치 */
+export interface SourceRef {
+  label: string // "2027_전형분석.pdf 12쪽" 등
+  chunkId?: number
+  recordId?: number
+}
+
+export interface ToolTrace {
+  tool: string
+  input: string // 가명 처리된 입력 요약
+  summary: string // 결과 요약(건수 등)
+}
+
+export interface AgentAnswer {
+  ok: boolean
+  text: string // 가명을 되돌린 답
+  sources: SourceRef[]
+  trace: ToolTrace[]
+  error?: string
+  notFound: boolean // 자료에서 근거를 하나도 읽지 못함
+}
+
+export interface SendPreview {
+  provider: AiProvider
+  model: string
+  system: string
+  user: string // 가명 처리 뒤 실제로 나갈 글
+  replaced: { token: string; kind: string }[] // 원문은 보이지 않고 종류만
 }
