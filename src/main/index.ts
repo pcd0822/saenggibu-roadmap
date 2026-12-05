@@ -10,6 +10,7 @@ import {
 import seed from '../../sample-data/virtual-students.json'
 import type { Settings } from '@shared/types'
 import { registerAgentIpc } from './agentIpc'
+import { registerStudentIpc } from './studentIpc'
 import { initSecrets } from './secrets'
 
 // 시험·화면 캡처는 SGB_DATA_DIR 로 앱 데이터 폴더를 따로 둔다(사용자 데이터와 섞지 않음).
@@ -20,9 +21,11 @@ let mainWin: BrowserWindow | null = null
 
 function ensureDemoData(): void {
   const s = getSettings(db)
-  const hasVirtual = listStudents(db, { virtual: true }).length > 0
-  if (s.demoMode && !hasVirtual) {
-    for (const st of (seed as { students: SeedStudent[] }).students) insertStudent(db, st, true)
+  const seeds = (seed as { students: SeedStudent[] }).students
+  const have = listStudents(db, { virtual: true }).length
+  if (s.demoMode && have !== seeds.length) {
+    removeVirtualStudents(db)
+    for (const st of seeds) insertStudent(db, st, true)
   }
 }
 
@@ -83,6 +86,7 @@ app.whenReady().then(() => {
   ensureDemoData()
   registerIpc()
   registerAgentIpc(db, () => mainWin)
+  registerStudentIpc(db)
   createWindow()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

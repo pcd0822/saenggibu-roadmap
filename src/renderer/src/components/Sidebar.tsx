@@ -3,7 +3,7 @@ import { filtered } from '../App'
 import { termLabel } from '@shared/types'
 
 export function Sidebar(): React.JSX.Element {
-  const { students, query, setQuery, selectedId, select, openSettings, settings, view, setView } = useApp()
+  const { students, query, setQuery, selectedId, select, openSettings, settings, view, setView, importPdf, openEditor } = useApp()
   const list = filtered(students, query)
 
   return (
@@ -45,8 +45,11 @@ export function Sidebar(): React.JSX.Element {
         {list.length === 0 && students.length > 0 && <li className="list-empty">검색 결과가 없습니다.</li>}
       </ul>
       <nav className="side-actions" aria-label="자료와 설정">
-        <button className="side-link" disabled title="가져오기 기능은 다음 단계에서 열립니다">
+        <button className="side-link" onClick={() => void importPdf()}>
           PDF 가져오기
+        </button>
+        <button className="side-link" onClick={async () => openEditor({ kind: 'new', alias: await window.api.nextAlias() })}>
+          직접 입력
         </button>
         <button className={'side-link' + (view === 'library' ? ' current' : '')} aria-current={view === 'library' ? 'page' : undefined} onClick={() => setView('library')}>
           자료 폴더{settings?.referenceFolder ? '' : ' (미지정)'}

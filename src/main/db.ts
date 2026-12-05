@@ -293,3 +293,126 @@ export function recordTiming(db: DatabaseSync, sessionId: string, step: string, 
 export function listTables(db: DatabaseSync): string[] {
   return (db.prepare("SELECT name FROM sqlite_master WHERE type IN ('table') AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'chunks_fts%' ORDER BY name").all() as { name: string }[]).map((r) => r.name)
 }
+
+// ---------- 학생 편집(M3) ----------
+export interface EditableRecord {
+  id?: number
+  termIndex: number
+  area: Area
+  subject: string | null
+  text: string
+  sourceRef: string | null
+}
+export interface EditableGrade {
+  termIndex: number
+  subject: string
+  subjectGroup: string
+  credits: number
+  rank: number | null
+  rawScore?: number | null
+  mean?: number | null
+  stdDev?: number | null
+  achievement?: string | null
+  enrolled?: number | null
+}
+export interface EditableCourse {
+  subject: string
+  termIndex: number
+  status: '이수' | '이수예정'
+}
+export interface StudentBasic {
+  alias: string
+  hopeCareer: string
+  curriculum: Curriculum
+  profileType?: string | null
+  original?: OriginalDiagnosis | null
+}
+export interface StudentData {
+  basic: StudentBasic
+  records: EditableRecord[]
+  grades: EditableGrade[]
+  courses: EditableCourse[]
+}
+
+/** 실제 학생 가명: 학생 1, 학생 2 … 비어 있는 가장 작은 번호 */
+export function nextAlias(db: DatabaseSync): string {
+  const used = new Set((db.prepare('SELECT alias FROM students').all() as { alias: string }[]).map((r) => r.alias))
+  for (let n = 1; ; n++) if (!used.has(`학생 ${n}`)) return `학생 ${n}`
+}
+
+function check(d: StudentData): void {
+  if (!d.basic.alias.trim()) throw new Error('가명을 넣어 주세요.')
+  for (const r of d.records) {
+    if (!(r.termIndex >= 1 && r.termIndex <= 6)) throw new Error('기록의 학기가 잘못되었습니다.')
+    if (!r.text.trim()) throw new Error('빈 기록이 있습니다. 지우거나 내용을 넣어 주세요.')
+  }
+  for (const g of d.grades) {
+    if (!(g.termIndex >= 1 && g.termIndex <= 6)) throw new Error('성적의 학기가 잘못되었습니다.')
+    if (!g.subject.trim()) throw new Error('과목 이름이 빈 성적이 있습니다.')
+    if (g.rank != null && !(g.rank >= 1 && g.rank <= 9)) throw new Error(`${g.subject} 석차등급은 1~9 입니다.`)
+  }
+}
+
+/** 학생 한 명의 기본 정보·기록·성적·이수 과목을 저장한다. 기존 기록은 id 로 고치고, 빠진 기록만 지운다(분석 연결 유지). */
+export function saveStudentData(db: DatabaseSync, id: number | null, d: StudentData, opts: { isVirtual?: boolean; realNameEnc?: Uint8Array | null } = {}): number {
+  check(d)
+  db.exec('BEGIN')
+  try {
+    let sid = id
+    const orig = d.basic.original ? JSON.stringify(d.basic.original) : null
+    if (sid == null) {
+      const r = db
+        .prepare('INSERT INTO students(alias, hope_career, curriculum, is_virtual, profile_type, original_json, real_name_enc) VALUES (?,?,?,?,?,?,?)')
+        .run(d.basic.alias.trim(), d.basic.hopeCareer.trim(), d.basic.curriculum, opts.isVirtual ? 1 : 0, d.basic.profileType ?? null, orig, opts.realNameEnc ?? null)
+      sid = Number(r.lastInsertRowid)
+    } else {
+      db.prepare('UPDATE students SET alias = ?, hope_career = ?, curriculum = ?, original_json = ? WHERE id = ?').run(d.basic.alias.trim(), d.basic.hopeCareer.trim(), d.basic.curriculum, orig, sid)
+    }
+    const keep = d.records.filter((r) => r.id != null).map((r) => r.id as number)
+    const existing = (db.prepare('SELECT id FROM records WHERE student_id = ?').all(sid) as { id: number }[]).map((r) => r.id)
+    const del = db.prepare('DELETE FROM records WHERE id = ? AND student_id = ?')
+    for (const e of existing) if (!keep.includes(e)) del.run(e, sid)
+    const upd = db.prepare('UPDATE records SET term_index = ?, area = ?, subject = ?, text = ?, source_ref = ? WHERE id = ? AND student_id = ?')
+    const ins = db.prepare('INSERT INTO records(student_id, term_index, area, subject, text, source_ref) VALUES (?,?,?,?,?,?)')
+    for (const r of d.records) {
+      const vals = [r.termIndex, r.area, r.subject?.trim() || null, r.text.trim(), r.sourceRef ?? null] as const
+      if (r.id != null) upd.run(...vals, r.id, sid)
+      else ins.run(sid, ...vals)
+    }
+    db.prepare('DELETE FROM grades WHERE student_id = ?').run(sid)
+    const ig = db.prepare('INSERT INTO grades(student_id, term_index, subject, subject_group, credits, rank, raw_score, mean, std_dev, achievement, enrolled) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+    for (const g of d.grades)
+      ig.run(sid, g.termIndex, g.subject.trim(), g.subjectGroup.trim() || '기타', g.credits || 0, g.rank ?? null, g.rawScore ?? null, g.mean ?? null, g.stdDev ?? null, g.achievement ?? null, g.enrolled ?? null)
+    db.prepare('DELETE FROM courses WHERE student_id = ?').run(sid)
+    const ic = db.prepare('INSERT INTO courses(student_id, subject, term_index, status) VALUES (?,?,?,?)')
+    const seen = new Set<string>()
+    for (const c of d.courses) {
+      const k = c.subject.trim() + '@' + c.termIndex
+      if (!c.subject.trim() || seen.has(k)) continue
+      seen.add(k)
+      ic.run(sid, c.subject.trim(), c.termIndex, c.status)
+    }
+    db.exec('COMMIT')
+    return sid
+  } catch (e) {
+    db.exec('ROLLBACK')
+    throw e
+  }
+}
+
+/** 편집용 전체 자료(기준 시점 없이 모든 학기). 편집 화면에서만 쓴다. */
+export function loadStudentData(db: DatabaseSync, id: number): StudentData | null {
+  const d = getStudent(db, id, 6)
+  if (!d) return null
+  const courses = db.prepare('SELECT subject, term_index, status FROM courses WHERE student_id = ? ORDER BY term_index, subject').all(id) as unknown as Array<{ subject: string; term_index: number; status: '이수' | '이수예정' }>
+  return {
+    basic: { alias: d.student.alias, hopeCareer: d.student.hopeCareer, curriculum: d.student.curriculum, profileType: d.student.profileType, original: d.original },
+    records: d.records.map((r) => ({ id: r.id, termIndex: r.termIndex, area: r.area, subject: r.subject, text: r.text, sourceRef: r.sourceRef })),
+    grades: d.grades.map((g) => ({ termIndex: g.termIndex, subject: g.subject, subjectGroup: g.subjectGroup, credits: g.credits, rank: g.rank, rawScore: g.rawScore, mean: g.mean, stdDev: g.stdDev, achievement: g.achievement })),
+    courses: courses.map((c) => ({ subject: c.subject, termIndex: c.term_index, status: c.status }))
+  }
+}
+
+export function deleteStudent(db: DatabaseSync, id: number): void {
+  db.prepare('DELETE FROM students WHERE id = ?').run(id)
+}

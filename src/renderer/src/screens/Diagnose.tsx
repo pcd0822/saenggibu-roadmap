@@ -110,9 +110,9 @@ export function Diagnose(): React.JSX.Element | null {
         </h2>
         {original ? (
           <dl className="facts">
-            <div><dt>학업역량</dt><dd className="num">{original.academic ?? '없음'} / 300</dd></div>
-            <div><dt>진로역량</dt><dd className="num">{original.career ?? '없음'} / 300</dd></div>
-            <div><dt>공동체역량</dt><dd className="num">{original.community ?? '없음'} / 300</dd></div>
+            <div><dt>학업역량</dt><dd className="num">{original.academic ?? '없음'} / 100</dd></div>
+            <div><dt>진로역량</dt><dd className="num">{original.career ?? '없음'} / 100</dd></div>
+            <div><dt>공동체역량</dt><dd className="num">{original.community ?? '없음'} / 100</dd></div>
             <div><dt>활동 유형</dt><dd>{original.type ?? '없음'}</dd></div>
             <div><dt>출처</dt><dd>{original.sourceRef ?? '자료에서 확인되지 않음'}</dd></div>
           </dl>

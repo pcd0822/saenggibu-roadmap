@@ -6,7 +6,7 @@ import { ALL_TERMS, STEPS, termLabel, type Step } from '@shared/types'
 const sessionId = Math.random().toString(36).slice(2, 10)
 
 export function TopBar(): React.JSX.Element {
-  const { step, setStep, asOf, setAsOf, detail, panelOpen, togglePanel } = useApp()
+  const { step, setStep, asOf, setAsOf, detail, panelOpen, togglePanel, openEditor } = useApp()
   const started = useRef<{ step: Step; at: number }>({ step, at: Date.now() })
   const [now, setNow] = useState(Date.now())
 
@@ -50,6 +50,11 @@ export function TopBar(): React.JSX.Element {
             ))}
           </select>
         </label>
+        {detail && (
+          <button className="btn ghost" onClick={() => openEditor({ kind: 'edit', id: detail.student.id })} title="기록·성적·이수 과목 고치기">
+            학생 자료 고치기
+          </button>
+        )}
         <button
           className="btn ghost"
           aria-pressed={panelOpen}

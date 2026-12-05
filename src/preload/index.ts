@@ -1,5 +1,8 @@
 // 화면(renderer)이 쓸 수 있는 기능만 좁게 열어 준다. Node·파일 접근은 열지 않는다.
-import { contextBridge, ipcRenderer } from 'electron'
+import { contextBridge, ipcRenderer, webUtils } from 'electron'
+import type { ImportDraft } from '../import/consultPdf'
+import type { StudentData } from '../main/db'
+import type { CsvGrade } from '../core/csv'
 import type { AgentAnswer, DocRow, IndexProgress, SearchHit, SendPreview, Settings, StudentDetail, StudentSummary } from '@shared/types'
 
 const api = {
@@ -31,7 +34,19 @@ const api = {
   pingAi: (): Promise<{ ok: boolean; error?: string }> => ipcRenderer.invoke('ai:ping'),
   previewAsk: (q: string, studentId: number | null, asOf: number): Promise<SendPreview> => ipcRenderer.invoke('ai:preview', q, studentId, asOf),
   ask: (q: string, studentId: number | null, asOf: number): Promise<AgentAnswer> => ipcRenderer.invoke('ai:ask', q, studentId, asOf),
-  cancelAsk: (): Promise<void> => ipcRenderer.invoke('ai:cancel')
+  cancelAsk: (): Promise<void> => ipcRenderer.invoke('ai:cancel'),
+
+  // 가져오기·편집
+  pickPdf: (): Promise<(ImportDraft & { alias: string }) | null> => ipcRenderer.invoke('import:pickPdf'),
+  importFromFile: (f: File): Promise<ImportDraft & { alias: string }> => ipcRenderer.invoke('import:fromPath', webUtils.getPathForFile(f)),
+  saveImport: (d: StudentData, extra: { maskedName: string | null; schoolName: string | null; addSchool: boolean }): Promise<number> => ipcRenderer.invoke('import:save', d, extra),
+  newStudent: (d: StudentData): Promise<number> => ipcRenderer.invoke('student:new', d),
+  loadStudent: (id: number): Promise<StudentData | null> => ipcRenderer.invoke('student:load', id),
+  saveStudent: (id: number, d: StudentData): Promise<number> => ipcRenderer.invoke('student:save', id, d),
+  deleteStudent: (id: number): Promise<void> => ipcRenderer.invoke('student:delete', id),
+  nextAlias: (): Promise<string> => ipcRenderer.invoke('student:nextAlias'),
+  pickGradeCsv: (): Promise<{ grades: CsvGrade[]; errors: string[] } | null> => ipcRenderer.invoke('grades:pickCsv'),
+  parseGradeText: (t: string): Promise<{ grades: CsvGrade[]; errors: string[] }> => ipcRenderer.invoke('grades:parseText', t)
 }
 
 export type Api = typeof api

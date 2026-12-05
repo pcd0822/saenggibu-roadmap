@@ -75,7 +75,7 @@ export interface CourseRow {
 
 /** 컨설팅 PDF가 이미 제시한 진단. 앱의 분석과 섞지 않고 따로 보관한다. */
 export interface OriginalDiagnosis {
-  academic: number | null // /300
+  academic: number | null // 역량별 100점 만점(리포트 표기 그대로, 소수 둘째 자리). 세 점수의 합이 300점 만점 총점
   career: number | null
   community: number | null
   type: string | null

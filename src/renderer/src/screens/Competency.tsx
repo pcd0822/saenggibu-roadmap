@@ -18,7 +18,7 @@ export function Competency(): React.JSX.Element | null {
         <h2 className="block-title">3축 비교</h2>
         <Radar values={o ? [o.academic, o.career, o.community] : [null, null, null]} />
         <p className="note">
-          실선은 컨설팅 PDF의 원본 점수(300점 만점, PDF 발급 시점 기준)입니다. 앱의 분석값은 분석을 실행하면 점선으로 겹쳐 그립니다.
+          실선은 컨설팅 PDF의 원본 점수(역량마다 100점 만점, PDF 발급 시점 기준)입니다. 앱의 분석값은 분석을 실행하면 점선으로 겹쳐 그립니다.
         </p>
       </section>
       <section className="block">
@@ -57,14 +57,14 @@ export function Competency(): React.JSX.Element | null {
 }
 
 function Radar({ values }: { values: (number | null)[] }): React.JSX.Element {
-  const S = 300
+  const S = 100
   const C = S / 2
   const R = 104
   const ang = [-90, 30, 150].map((d) => (d * Math.PI) / 180)
   const pt = (i: number, r: number): [number, number] => [C + r * Math.cos(ang[i]), C + r * Math.sin(ang[i])]
   const ring = (f: number): string => ang.map((_, i) => pt(i, R * f).join(',')).join(' ')
   const has = values.every((v) => v != null)
-  const poly = has ? values.map((v, i) => pt(i, (R * (v as number)) / 300).join(',')).join(' ') : ''
+  const poly = has ? values.map((v, i) => pt(i, (R * (v as number)) / S).join(',')).join(' ') : ''
   const labels = ['학업역량', '진로역량', '공동체역량']
 
   return (

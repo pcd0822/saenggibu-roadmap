@@ -307,3 +307,59 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .radios { border: 0; padding: 0; margin: 4px 0 10px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .ai-settings .grid2 input { width: 100%; }
 .ai-settings .grid2 .row input { flex: 1; }
+
+/* ---------- 학생 자료 확인·편집 ---------- */
+.spacer { flex: 1; }
+.editor { display: flex; flex-direction: column; gap: 14px; max-width: 1180px; }
+.editor-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.editor-head h1 { font-size: var(--fs-2xl); }
+.editor-head p { margin: 4px 0 0; font-size: var(--fs-sm); }
+.btn.danger-ghost { border-color: transparent; background: transparent; color: var(--danger); }
+.btn.danger-ghost:hover { border-color: var(--danger); }
+.alert { margin: 0; padding: 8px 12px; border-left: 3px solid var(--danger); background: var(--surface); color: var(--danger); font-size: var(--fs-sm); }
+.notes { margin: 0; padding: 8px 12px 8px 30px; border-left: 3px solid var(--warn); background: var(--surface); font-size: var(--fs-sm); color: var(--ink-2); }
+.notes li { margin: 2px 0; }
+.editor .tabs { align-items: flex-end; }
+.todo { margin-left: auto; padding: 0 4px 8px; font-size: var(--fs-sm); color: var(--warn); font-weight: 600; }
+.form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; align-items: start; }
+.form-grid > label, .form-grid label.small { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-sm); color: var(--ink-2); }
+.form-grid > label > span, .form-grid label.small > span { font-weight: 600; }
+.form-grid small { color: var(--ink-3); font-size: var(--fs-xs); }
+.form-grid fieldset { grid-column: 1 / -1; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px 14px; margin: 0; background: var(--surface); }
+.form-grid legend { font-size: var(--fs-sm); font-weight: 600; color: var(--ink-2); padding: 0 4px; }
+.form-grid fieldset p { margin: 0 0 8px; font-size: var(--fs-sm); color: var(--ink-2); }
+.form-grid label.small input { width: 96px; }
+.form-grid label.wide { flex: 1; min-width: 200px; }
+.form-grid label.wide input { width: 100%; }
+.form-grid .row { align-items: flex-end; gap: 16px; }
+.check { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); }
+.editor input:not([type='checkbox']):not([type='radio']), .editor select, .editor textarea {
+  height: 32px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-sm);
+}
+.editor textarea { height: auto; padding: 6px 8px; width: 100%; resize: vertical; line-height: 1.55; }
+.edit-pane { display: flex; flex-direction: column; gap: 10px; }
+.edit-pane .toolbar { font-size: var(--fs-sm); }
+.paste-box { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); }
+.edit-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); background: var(--surface); }
+.edit-table th { background: var(--sunk); font-weight: 600; color: var(--ink-2); font-size: var(--fs-xs); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; position: sticky; top: 0; z-index: 1; }
+.edit-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.edit-table tr:hover td { background: var(--bg); }
+.edit-table td input, .edit-table td select { width: 100%; }
+.edit-table td.num input { text-align: right; }
+/* 표 안 칸은 평소엔 글처럼, 줄에 마우스를 올리거나 고칠 때만 칸 테두리 */
+.edit-table input:not([type='checkbox']), .edit-table select, .edit-table textarea { border-color: transparent !important; background: transparent !important; }
+.edit-table tr:hover input, .edit-table tr:hover select, .edit-table tr:hover textarea,
+.edit-table input:focus, .edit-table select:focus, .edit-table textarea:focus { border-color: var(--line-strong) !important; background: var(--surface) !important; }
+.edit-table input:placeholder-shown { border-color: var(--line) !important; }
+.records-table td:nth-child(1) { width: 128px; }
+.records-table td:nth-child(2) { width: 112px; }
+.records-table td:nth-child(3) { width: 150px; }
+.records-table td.src { width: 92px; margin: 0; white-space: nowrap; }
+.edit-table td:last-child { width: 36px; padding: 4px; }
+.grades-table td:nth-child(1) { width: 128px; }
+.grades-table td:nth-child(4), .grades-table td:nth-child(5) { width: 88px; }
+.grades-table td:nth-child(6) { width: 80px; }
+.courses-table td:nth-child(1), .courses-table td:nth-child(3) { width: 140px; }
+.flag { display: inline-block; margin-top: 4px; font-size: var(--fs-xs); font-weight: 600; color: var(--warn); }
+.small-note { display: block; margin-top: 2px; font-size: var(--fs-xs); }
+.empty-cell { text-align: center; padding: 20px !important; }

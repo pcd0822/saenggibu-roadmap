@@ -1,90 +1,2051 @@
 {
-  "_note": "가상 학생 데이터. 실제 학생과 무관하며 시연·테스트·연구 보고서 캡처 전용이다. M1 임시 2명 — M3 에서 생성 스크립트로 8명을 만든다.",
-  "students": [
+ "_note": "가상 학생 8명. 이름·활동·성적은 모두 지어낸 것이며 실제 학생과 관계없다. sample-data/generate.mjs 로 만든다.",
+ "students": [
+  {
+   "alias": "학생A",
+   "hopeCareer": "생명공학 연구원",
+   "curriculum": "2022",
+   "profileType": "진로 일관형",
+   "original": {
+    "academic": 79.33,
+    "career": 83.67,
+    "community": 71.33,
+    "type": "탐구 주도형",
+    "sourceRef": "가상 PDF 7·13~15쪽"
+   },
+   "records": [
     {
-      "alias": "학생A",
-      "hopeCareer": "생명공학 연구원",
-      "curriculum": "2022",
-      "profileType": "진로 일관형",
-      "original": { "academic": 238, "career": 251, "community": 214, "type": "탐구 주도형", "sourceRef": "가상 PDF 7·13~15쪽" },
-      "records": [
-        { "termIndex": 1, "area": "자율", "text": "학급 환경부장으로 교실 화분 관리 일지를 만들고, 물 주기 간격에 따라 잎 상태가 어떻게 달라지는지 2주 동안 기록해 학급 게시판에 공유함.", "sourceRef": "가상 PDF 28쪽" },
-        { "termIndex": 1, "area": "교과세특", "subject": "통합과학", "text": "세포막의 선택적 투과성을 배운 뒤 감자 조각을 농도가 다른 설탕물에 담가 질량 변화를 측정하는 실험을 설계함. 대조군을 두는 이유를 모둠원에게 설명하고, 측정 오차를 줄이려 같은 크기로 자르는 기준을 제안함.", "sourceRef": "가상 PDF 30쪽" },
-        { "termIndex": 2, "area": "동아리", "text": "생명과학 탐구 동아리에서 요구르트 속 유산균 수를 온도별로 비교하는 실험을 맡아 배지 만들기와 희석 과정을 익힘. 결과가 예상과 다르자 오염 가능성을 점검하는 순서를 정리함.", "sourceRef": "가상 PDF 29쪽" },
-        { "termIndex": 2, "area": "진로", "text": "진로 탐색 주간에 바이오 의약품 개발 과정을 조사하고, 항체 의약품이 만들어지는 단계를 그림으로 정리해 발표함.", "sourceRef": "가상 PDF 29쪽" },
-        { "termIndex": 3, "area": "교과세특", "subject": "생명과학", "text": "효소의 기질 특이성을 학습한 뒤 1학년 감자 실험을 발전시켜 카탈레이스 활성을 온도와 pH 조건별로 비교함. 거품 높이를 지표로 삼은 이유와 한계를 보고서에 밝힘.", "sourceRef": "가상 PDF 31쪽" },
-        { "termIndex": 3, "area": "교과세특", "subject": "수학Ⅰ", "text": "지수함수 단원에서 세균 증식 모델을 세우고 실제 배양 자료와 비교해 증식 초기와 정체기의 차이를 설명함.", "sourceRef": "가상 PDF 31쪽" },
-        { "termIndex": 4, "area": "동아리", "text": "동아리 차장으로 후배 실험 안전 교육 자료를 만들고, 실험 기록장 양식을 통일하자고 제안해 채택됨.", "sourceRef": "가상 PDF 29쪽" },
-        { "termIndex": 4, "area": "행동특성", "text": "맡은 일을 끝까지 확인하는 태도가 뚜렷하며, 모둠 활동에서 의견이 갈릴 때 근거를 정리해 합의를 이끄는 모습을 보임.", "sourceRef": "가상 PDF 32쪽" },
-        { "termIndex": 5, "area": "진로", "text": "유전자 가위 기술의 윤리 쟁점을 다룬 기사 세 편을 비교 분석하고, 연구자가 지켜야 할 기준을 정리한 글을 학급 문집에 실음.", "sourceRef": "가상 PDF 29쪽" },
-        { "termIndex": 5, "area": "교과세특", "subject": "생명과학Ⅱ", "text": "PCR의 원리를 학습하고, 프라이머 설계가 결과에 미치는 영향을 가상 서열로 모의 실험함.", "sourceRef": "가상 PDF 31쪽" },
-        { "termIndex": 6, "area": "자율", "text": "졸업 전 후배들을 위한 탐구 보고서 작성 안내서를 친구 두 명과 함께 만들어 도서실에 비치함.", "sourceRef": "가상 PDF 28쪽" }
-      ],
-      "grades": [
-        { "termIndex": 1, "subject": "국어", "subjectGroup": "국어", "credits": 4, "rank": 3 },
-        { "termIndex": 1, "subject": "수학", "subjectGroup": "수학", "credits": 4, "rank": 2 },
-        { "termIndex": 1, "subject": "영어", "subjectGroup": "영어", "credits": 4, "rank": 3 },
-        { "termIndex": 1, "subject": "통합과학", "subjectGroup": "과학", "credits": 3, "rank": 2 },
-        { "termIndex": 2, "subject": "국어", "subjectGroup": "국어", "credits": 4, "rank": 3 },
-        { "termIndex": 2, "subject": "수학", "subjectGroup": "수학", "credits": 4, "rank": 2 },
-        { "termIndex": 2, "subject": "영어", "subjectGroup": "영어", "credits": 4, "rank": 2 },
-        { "termIndex": 2, "subject": "통합과학", "subjectGroup": "과학", "credits": 3, "rank": 1 },
-        { "termIndex": 3, "subject": "문학", "subjectGroup": "국어", "credits": 4, "rank": 3 },
-        { "termIndex": 3, "subject": "수학Ⅰ", "subjectGroup": "수학", "credits": 4, "rank": 2 },
-        { "termIndex": 3, "subject": "영어Ⅰ", "subjectGroup": "영어", "credits": 4, "rank": 2 },
-        { "termIndex": 3, "subject": "생명과학", "subjectGroup": "과학", "credits": 3, "rank": 1 },
-        { "termIndex": 4, "subject": "독서", "subjectGroup": "국어", "credits": 4, "rank": 2 },
-        { "termIndex": 4, "subject": "수학Ⅱ", "subjectGroup": "수학", "credits": 4, "rank": 2 },
-        { "termIndex": 4, "subject": "영어Ⅱ", "subjectGroup": "영어", "credits": 4, "rank": 2 },
-        { "termIndex": 4, "subject": "화학", "subjectGroup": "과학", "credits": 3, "rank": 2 },
-        { "termIndex": 5, "subject": "확률과 통계", "subjectGroup": "수학", "credits": 3, "rank": 1 },
-        { "termIndex": 5, "subject": "생명과학Ⅱ", "subjectGroup": "과학", "credits": 3, "rank": 1 }
-      ],
-      "courses": [
-        { "subject": "통합과학", "termIndex": 1, "status": "이수" },
-        { "subject": "생명과학", "termIndex": 3, "status": "이수" },
-        { "subject": "화학", "termIndex": 4, "status": "이수" },
-        { "subject": "생명과학Ⅱ", "termIndex": 5, "status": "이수" },
-        { "subject": "세포와 물질대사", "termIndex": 6, "status": "이수예정" }
-      ]
+     "termIndex": 1,
+     "area": "자율",
+     "text": "학급 환경부장으로 교실 화분 관리 일지를 만들고, 물 주기 간격에 따라 잎 상태가 어떻게 달라지는지 2주 동안 기록해 학급 게시판에 공유함.",
+     "sourceRef": "가상 PDF 28쪽"
     },
     {
-      "alias": "학생B",
-      "hopeCareer": "심리상담사 (2학년 때 경영에서 변경)",
-      "curriculum": "2022",
-      "profileType": "진로 변경형",
-      "original": { "academic": 201, "career": 176, "community": 233, "type": "관계 중심형", "sourceRef": "가상 PDF 7·13~15쪽" },
-      "records": [
-        { "termIndex": 1, "area": "진로", "text": "기업가 정신 특강을 듣고 지역 상점의 온라인 판매 사례를 조사해 장단점을 표로 정리함.", "sourceRef": "가상 PDF 29쪽" },
-        { "termIndex": 1, "area": "교과세특", "subject": "통합사회", "text": "시장 경제 단원에서 학교 매점 가격 결정 과정을 조사하고 수요와 공급 개념으로 설명함.", "sourceRef": "가상 PDF 30쪽" },
-        { "termIndex": 2, "area": "동아리", "text": "또래 상담 동아리에 가입해 경청 기법 연수를 받고, 1학년 신입생 적응 상담 부스를 운영함.", "sourceRef": "가상 PDF 29쪽" },
-        { "termIndex": 3, "area": "진로", "text": "또래 상담 경험을 계기로 상담 심리학 개론서를 읽고, 공감 반응 유형을 정리해 진로 발표회에서 소개함.", "sourceRef": "가상 PDF 29쪽" },
-        { "termIndex": 3, "area": "교과세특", "subject": "문학", "text": "소설 속 인물의 갈등을 분석하며 인물의 행동 동기를 심리학 용어로 설명하는 감상문을 씀.", "sourceRef": "가상 PDF 31쪽" },
-        { "termIndex": 4, "area": "자율", "text": "학급 회의에서 시험 기간 스트레스 설문을 제안해 문항을 만들고 결과를 정리해 담임에게 전달함.", "sourceRef": "가상 PDF 28쪽" },
-        { "termIndex": 4, "area": "행동특성", "text": "친구들의 이야기를 끝까지 듣고 반응하는 태도가 좋아 학급 구성원들이 고민을 자주 나눔.", "sourceRef": "가상 PDF 32쪽" },
-        { "termIndex": 5, "area": "교과세특", "subject": "확률과 통계", "text": "학급 스트레스 설문 자료로 평균과 표준편차를 구하고, 표본 크기가 작을 때 해석의 한계를 설명함.", "sourceRef": "가상 PDF 31쪽" }
-      ],
-      "grades": [
-        { "termIndex": 1, "subject": "국어", "subjectGroup": "국어", "credits": 4, "rank": 4 },
-        { "termIndex": 1, "subject": "수학", "subjectGroup": "수학", "credits": 4, "rank": 5 },
-        { "termIndex": 1, "subject": "영어", "subjectGroup": "영어", "credits": 4, "rank": 4 },
-        { "termIndex": 1, "subject": "통합사회", "subjectGroup": "사회", "credits": 3, "rank": 3 },
-        { "termIndex": 2, "subject": "국어", "subjectGroup": "국어", "credits": 4, "rank": 3 },
-        { "termIndex": 2, "subject": "수학", "subjectGroup": "수학", "credits": 4, "rank": 5 },
-        { "termIndex": 2, "subject": "영어", "subjectGroup": "영어", "credits": 4, "rank": 4 },
-        { "termIndex": 3, "subject": "문학", "subjectGroup": "국어", "credits": 4, "rank": 3 },
-        { "termIndex": 3, "subject": "수학Ⅰ", "subjectGroup": "수학", "credits": 4, "rank": 5 },
-        { "termIndex": 3, "subject": "사회·문화", "subjectGroup": "사회", "credits": 3, "rank": 2 },
-        { "termIndex": 4, "subject": "독서", "subjectGroup": "국어", "credits": 4, "rank": 2 },
-        { "termIndex": 4, "subject": "윤리와 사상", "subjectGroup": "사회", "credits": 3, "rank": 2 },
-        { "termIndex": 5, "subject": "확률과 통계", "subjectGroup": "수학", "credits": 3, "rank": 4 }
-      ],
-      "courses": [
-        { "subject": "사회·문화", "termIndex": 3, "status": "이수" },
-        { "subject": "윤리와 사상", "termIndex": 4, "status": "이수" },
-        { "subject": "확률과 통계", "termIndex": 5, "status": "이수" },
-        { "subject": "인간과 심리", "termIndex": 6, "status": "이수예정" }
-      ]
+     "termIndex": 1,
+     "area": "교과세특",
+     "subject": "통합과학",
+     "text": "세포막의 선택적 투과성을 배운 뒤 감자 조각을 농도가 다른 설탕물에 담가 질량 변화를 측정하는 실험을 설계함. 대조군을 두는 이유를 모둠원에게 설명하고, 측정 오차를 줄이려 같은 크기로 자르는 기준을 제안함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 2,
+     "area": "동아리",
+     "text": "생명과학 탐구 동아리에서 요구르트 속 유산균 수를 온도별로 비교하는 실험을 맡아 배지 만들기와 희석 과정을 익힘. 결과가 예상과 다르자 오염 가능성을 점검하는 순서를 정리함.",
+     "sourceRef": "가상 PDF 29쪽"
+    },
+    {
+     "termIndex": 2,
+     "area": "진로",
+     "text": "진로 탐색 주간에 바이오 의약품 개발 과정을 조사하고, 항체 의약품이 만들어지는 단계를 그림으로 정리해 발표함.",
+     "sourceRef": "가상 PDF 29쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "교과세특",
+     "subject": "생명과학",
+     "text": "효소의 기질 특이성을 학습한 뒤 1학년 감자 실험을 발전시켜 카탈레이스 활성을 온도와 pH 조건별로 비교함. 거품 높이를 지표로 삼은 이유와 한계를 보고서에 밝힘.",
+     "sourceRef": "가상 PDF 31쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "교과세특",
+     "subject": "수학Ⅰ",
+     "text": "지수함수 단원에서 세균 증식 모델을 세우고 실제 배양 자료와 비교해 증식 초기와 정체기의 차이를 설명함.",
+     "sourceRef": "가상 PDF 31쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "동아리",
+     "text": "동아리 차장으로 후배 실험 안전 교육 자료를 만들고, 실험 기록장 양식을 통일하자고 제안해 채택됨.",
+     "sourceRef": "가상 PDF 29쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "행동특성",
+     "text": "맡은 일을 끝까지 확인하는 태도가 뚜렷하며, 모둠 활동에서 의견이 갈릴 때 근거를 정리해 합의를 이끄는 모습을 보임.",
+     "sourceRef": "가상 PDF 32쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "진로",
+     "text": "유전자 가위 기술의 윤리 쟁점을 다룬 기사 세 편을 비교 분석하고, 연구자가 지켜야 할 기준을 정리한 글을 학급 문집에 실음.",
+     "sourceRef": "가상 PDF 29쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "교과세특",
+     "subject": "생명과학Ⅱ",
+     "text": "PCR의 원리를 학습하고, 프라이머 설계가 결과에 미치는 영향을 가상 서열로 모의 실험함.",
+     "sourceRef": "가상 PDF 31쪽"
+    },
+    {
+     "termIndex": 6,
+     "area": "자율",
+     "text": "졸업 전 후배들을 위한 탐구 보고서 작성 안내서를 친구 두 명과 함께 만들어 도서실에 비치함.",
+     "sourceRef": "가상 PDF 28쪽"
     }
-  ]
+   ],
+   "grades": [
+    {
+     "termIndex": 1,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 1,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 2,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 2,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 1
+    },
+    {
+     "termIndex": 3,
+     "subject": "문학",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "수학Ⅰ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 3,
+     "subject": "영어Ⅰ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 3,
+     "subject": "생명과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 1
+    },
+    {
+     "termIndex": 4,
+     "subject": "독서",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "수학Ⅱ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "영어Ⅱ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "화학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "확률과 통계",
+     "subjectGroup": "수학",
+     "credits": 3,
+     "rank": 1
+    },
+    {
+     "termIndex": 5,
+     "subject": "생명과학Ⅱ",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 1
+    }
+   ],
+   "courses": [
+    {
+     "subject": "통합과학",
+     "termIndex": 1,
+     "status": "이수"
+    },
+    {
+     "subject": "생명과학",
+     "termIndex": 3,
+     "status": "이수"
+    },
+    {
+     "subject": "화학",
+     "termIndex": 4,
+     "status": "이수"
+    },
+    {
+     "subject": "생명과학Ⅱ",
+     "termIndex": 5,
+     "status": "이수"
+    },
+    {
+     "subject": "세포와 물질대사",
+     "termIndex": 6,
+     "status": "이수예정"
+    }
+   ]
+  },
+  {
+   "alias": "학생B",
+   "hopeCareer": "심리상담사 (2학년 때 경영에서 변경)",
+   "curriculum": "2022",
+   "profileType": "진로 변경형",
+   "original": {
+    "academic": 67,
+    "career": 58.67,
+    "community": 77.67,
+    "type": "관계 중심형",
+    "sourceRef": "가상 PDF 7·13~15쪽"
+   },
+   "records": [
+    {
+     "termIndex": 1,
+     "area": "진로",
+     "text": "기업가 정신 특강을 듣고 지역 상점의 온라인 판매 사례를 조사해 장단점을 표로 정리함.",
+     "sourceRef": "가상 PDF 29쪽"
+    },
+    {
+     "termIndex": 1,
+     "area": "교과세특",
+     "subject": "통합사회",
+     "text": "시장 경제 단원에서 학교 매점 가격 결정 과정을 조사하고 수요와 공급 개념으로 설명함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 2,
+     "area": "동아리",
+     "text": "또래 상담 동아리에 가입해 경청 기법 연수를 받고, 1학년 신입생 적응 상담 부스를 운영함.",
+     "sourceRef": "가상 PDF 29쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "진로",
+     "text": "또래 상담 경험을 계기로 상담 심리학 개론서를 읽고, 공감 반응 유형을 정리해 진로 발표회에서 소개함.",
+     "sourceRef": "가상 PDF 29쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "교과세특",
+     "subject": "문학",
+     "text": "소설 속 인물의 갈등을 분석하며 인물의 행동 동기를 심리학 용어로 설명하는 감상문을 씀.",
+     "sourceRef": "가상 PDF 31쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "자율",
+     "text": "학급 회의에서 시험 기간 스트레스 설문을 제안해 문항을 만들고 결과를 정리해 담임에게 전달함.",
+     "sourceRef": "가상 PDF 28쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "행동특성",
+     "text": "친구들의 이야기를 끝까지 듣고 반응하는 태도가 좋아 학급 구성원들이 고민을 자주 나눔.",
+     "sourceRef": "가상 PDF 32쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "교과세특",
+     "subject": "확률과 통계",
+     "text": "학급 스트레스 설문 자료로 평균과 표준편차를 구하고, 표본 크기가 작을 때 해석의 한계를 설명함.",
+     "sourceRef": "가상 PDF 31쪽"
+    }
+   ],
+   "grades": [
+    {
+     "termIndex": 1,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 1,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 5
+    },
+    {
+     "termIndex": 1,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 5
+    },
+    {
+     "termIndex": 2,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 3,
+     "subject": "문학",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "수학Ⅰ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 5
+    },
+    {
+     "termIndex": 3,
+     "subject": "사회·문화",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "독서",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "윤리와 사상",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "확률과 통계",
+     "subjectGroup": "수학",
+     "credits": 3,
+     "rank": 4
+    }
+   ],
+   "courses": [
+    {
+     "subject": "사회·문화",
+     "termIndex": 3,
+     "status": "이수"
+    },
+    {
+     "subject": "윤리와 사상",
+     "termIndex": 4,
+     "status": "이수"
+    },
+    {
+     "subject": "확률과 통계",
+     "termIndex": 5,
+     "status": "이수"
+    },
+    {
+     "subject": "인간과 심리",
+     "termIndex": 6,
+     "status": "이수예정"
+    }
+   ]
+  },
+  {
+   "alias": "학생C",
+   "hopeCareer": "소프트웨어 개발자",
+   "curriculum": "2015",
+   "profileType": "성적 상승형",
+   "original": {
+    "academic": 75.33,
+    "career": 80.33,
+    "community": 68.33,
+    "type": "탐구 주도형",
+    "sourceRef": "가상 PDF 7·13~15쪽"
+   },
+   "records": [
+    {
+     "termIndex": 1,
+     "area": "자율",
+     "text": "학급 시간표 공지 방식이 자주 바뀌어 혼란이 생기자 공유 문서로 변경 사항을 한곳에 모으는 방법을 제안하고 한 학기 동안 관리함.",
+     "sourceRef": "가상 PDF 26쪽"
+    },
+    {
+     "termIndex": 1,
+     "area": "교과세특",
+     "subject": "수학",
+     "text": "연립방정식 단원에서 풀이 과정을 순서도로 그려 보는 활동에 참여해, 같은 문제를 두 가지 순서로 푸는 방법을 비교하고 어느 쪽이 계산을 줄이는지 설명함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 2,
+     "area": "동아리",
+     "text": "코딩 동아리에서 반복문을 처음 배우고 급식 메뉴 표를 읽어 알레르기 성분을 표시해 주는 간단한 프로그램을 만듦. 입력 형식이 달라 오류가 나자 예외 처리를 찾아 고침.",
+     "sourceRef": "가상 PDF 27쪽"
+    },
+    {
+     "termIndex": 2,
+     "area": "진로",
+     "text": "진로 탐색 주간에 소프트웨어 개발자의 하루를 조사하며 테스트 코드의 역할을 알게 되고, 자신이 만든 프로그램에 검사 항목을 세 개 붙여 봄.",
+     "sourceRef": "가상 PDF 28쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "교과세특",
+     "subject": "정보",
+     "text": "알고리즘 단원에서 정렬 방법 세 가지를 같은 자료로 실행해 비교 횟수를 세고, 자료가 이미 정렬된 경우에 결과가 달라지는 까닭을 표로 정리함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "동아리",
+     "text": "동아리 탐구 주제로 교내 분실물 게시판 앱을 기획해, 등록과 검색 화면을 나누어 설계하고 친구 다섯 명에게 써 보게 한 뒤 불편한 점을 고침.",
+     "sourceRef": "가상 PDF 27쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "교과세특",
+     "subject": "수학Ⅱ",
+     "text": "수열의 귀납적 정의를 배운 뒤 재귀 함수로 피보나치 수를 구하는 프로그램을 짜고, 같은 값을 여러 번 계산하는 문제를 메모 방식으로 줄여 실행 시간을 비교함.",
+     "sourceRef": "가상 PDF 29쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "진로",
+     "text": "대학 전공 체험에서 자료 구조 강의를 듣고, 분실물 앱의 검색 속도를 높이려 해시 표를 적용해 보는 계획을 세움.",
+     "sourceRef": "가상 PDF 28쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "자율",
+     "text": "학급 자치 회의에서 투표 결과를 바로 집계하는 설문 도구를 만들어 쓰자고 제안하고, 익명성을 지키는 설정을 함께 점검함.",
+     "sourceRef": "가상 PDF 26쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "교과세특",
+     "subject": "인공지능 수학",
+     "text": "행렬로 이미지의 밝기를 바꾸는 원리를 탐구해, 흑백 사진의 화소 값을 직접 바꾸는 코드를 짜고 대비 조절이 일어나는 과정을 설명함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "동아리",
+     "text": "분실물 앱을 학생회와 함께 시범 운영하며 한 달 동안 등록 41건 가운데 찾아간 물건 비율을 집계하고, 사진 등록이 회수율을 높였는지 따져 봄.",
+     "sourceRef": "가상 PDF 27쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "행동특성",
+     "text": "모르는 것을 그대로 두지 않고 질문 목록을 만들어 해결하는 습관이 있음. 성적이 오른 과정을 친구들에게 오답 정리법으로 나누어 줌.",
+     "sourceRef": "가상 PDF 31쪽"
+    }
+   ],
+   "grades": [
+    {
+     "termIndex": 1,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 5
+    },
+    {
+     "termIndex": 1,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 5
+    },
+    {
+     "termIndex": 1,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 5
+    },
+    {
+     "termIndex": 1,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 4
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 4
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 4
+    },
+    {
+     "termIndex": 2,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 2,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 2,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 2,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "문학",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "수학Ⅰ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 3,
+     "subject": "영어Ⅰ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 3,
+     "subject": "정보",
+     "subjectGroup": "기술・가정/제2외국어/한문/교양",
+     "credits": 2,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "물리학Ⅰ",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 4,
+     "subject": "독서",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 4,
+     "subject": "수학Ⅱ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "영어Ⅱ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "물리학Ⅰ",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "언어와 매체",
+     "subjectGroup": "국어",
+     "credits": 3,
+     "rank": 1
+    },
+    {
+     "termIndex": 5,
+     "subject": "확률과 통계",
+     "subjectGroup": "수학",
+     "credits": 3,
+     "rank": 1
+    },
+    {
+     "termIndex": 5,
+     "subject": "영어 독해와 작문",
+     "subjectGroup": "영어",
+     "credits": 3,
+     "rank": 1
+    },
+    {
+     "termIndex": 5,
+     "subject": "인공지능 수학",
+     "subjectGroup": "수학",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "프로그래밍",
+     "subjectGroup": "전문교과",
+     "credits": 2,
+     "rank": 2
+    }
+   ],
+   "courses": [
+    {
+     "subject": "정보",
+     "termIndex": 3,
+     "status": "이수"
+    },
+    {
+     "subject": "물리학Ⅰ",
+     "termIndex": 3,
+     "status": "이수"
+    },
+    {
+     "subject": "물리학Ⅰ",
+     "termIndex": 4,
+     "status": "이수"
+    },
+    {
+     "subject": "인공지능 수학",
+     "termIndex": 5,
+     "status": "이수"
+    },
+    {
+     "subject": "프로그래밍",
+     "termIndex": 5,
+     "status": "이수"
+    },
+    {
+     "subject": "기하",
+     "termIndex": 6,
+     "status": "이수예정"
+    },
+    {
+     "subject": "기하",
+     "termIndex": 6,
+     "status": "이수예정"
+    }
+   ]
+  },
+  {
+   "alias": "학생D",
+   "hopeCareer": "경영 컨설턴트",
+   "curriculum": "2015",
+   "profileType": "기록 공백형",
+   "original": {
+    "academic": 66,
+    "career": 57.33,
+    "community": 71.33,
+    "type": "관계 중심형",
+    "sourceRef": "가상 PDF 7·13~15쪽"
+   },
+   "records": [
+    {
+     "termIndex": 1,
+     "area": "자율",
+     "text": "학급 회계를 맡아 행사 비용을 정리하고 남은 금액을 투명하게 공개하는 표를 만들어 게시함.",
+     "sourceRef": "가상 PDF 26쪽"
+    },
+    {
+     "termIndex": 1,
+     "area": "교과세특",
+     "subject": "통합사회",
+     "text": "통계 자료를 읽는 수업에서 지역별 인구 그래프를 보고 원인을 세 가지로 추측해 발표함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 2,
+     "area": "행동특성",
+     "text": "맡은 일을 끝까지 하며 친구들의 의견을 고르게 듣는 편임.",
+     "sourceRef": "가상 PDF 31쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "교과세특",
+     "subject": "경제",
+     "text": "수요와 공급 단원에서 학교 매점 가격이 바뀐 사례를 들어 수요 곡선의 이동을 설명함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "자율",
+     "text": "학급 체육대회 준비에서 응원 물품 구입 예산을 비교해 가장 싼 방법을 찾음.",
+     "sourceRef": "가상 PDF 26쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "교과세특",
+     "subject": "국제 경제",
+     "text": "기업의 사회적 책임 사례를 조사해 소비자 반응이 매출에 준 영향을 기사 두 편으로 비교함.",
+     "sourceRef": "가상 PDF 30쪽"
+    }
+   ],
+   "grades": [
+    {
+     "termIndex": 1,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 1,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 1,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 1,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 2,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 2,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 2,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "문학",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 3,
+     "subject": "수학Ⅰ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "영어Ⅰ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "경제",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 4
+    },
+    {
+     "termIndex": 4,
+     "subject": "독서",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 4,
+     "subject": "수학Ⅱ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 4,
+     "subject": "영어Ⅱ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 4,
+     "subject": "사회·문화",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 4
+    },
+    {
+     "termIndex": 5,
+     "subject": "언어와 매체",
+     "subjectGroup": "국어",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 5,
+     "subject": "확률과 통계",
+     "subjectGroup": "수학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 5,
+     "subject": "영어 독해와 작문",
+     "subjectGroup": "영어",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 5,
+     "subject": "국제 경제",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 4
+    }
+   ],
+   "courses": [
+    {
+     "subject": "경제",
+     "termIndex": 3,
+     "status": "이수"
+    },
+    {
+     "subject": "사회·문화",
+     "termIndex": 4,
+     "status": "이수"
+    },
+    {
+     "subject": "국제 경제",
+     "termIndex": 5,
+     "status": "이수"
+    }
+   ]
+  },
+  {
+   "alias": "학생E",
+   "hopeCareer": "환경공학 연구원",
+   "curriculum": "2015",
+   "profileType": "교과 융합형",
+   "original": {
+    "academic": 81.33,
+    "career": 78.67,
+    "community": 73.67,
+    "type": "탐구 주도형",
+    "sourceRef": "가상 PDF 7·13~15쪽"
+   },
+   "records": [
+    {
+     "termIndex": 1,
+     "area": "교과세특",
+     "subject": "통합과학",
+     "text": "산성비 단원에서 학교 주변 빗물의 pH 를 재는 방법을 찾아보고, 측정 시기에 따라 값이 달라질 수 있다는 점을 들어 측정 계획을 세움.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 1,
+     "area": "교과세특",
+     "subject": "통합사회",
+     "text": "환경 문제를 둘러싼 이해관계를 배운 뒤 하천 정비 사업을 두고 주민과 지자체의 입장을 표로 나누어 토론을 준비함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 2,
+     "area": "동아리",
+     "text": "환경 탐구 동아리에서 하천 물의 탁도를 계절별로 재는 활동을 시작하고, 측정 기록장을 만들어 모둠원과 나누어 씀.",
+     "sourceRef": "가상 PDF 27쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "교과세특",
+     "subject": "화학Ⅰ",
+     "text": "중화 반응을 배우고 하천 시료의 pH 를 지시약과 측정기로 함께 재어 두 값의 차이가 생기는 까닭을 오차 요인으로 정리함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "진로",
+     "text": "수질 연구원 인터뷰 영상을 보고 하천 시료를 채취할 때 지켜야 할 절차를 조사해 동아리 측정 방법을 고침.",
+     "sourceRef": "가상 PDF 28쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "교과세특",
+     "subject": "사회·문화",
+     "text": "사회 조사 방법을 배우고 하천 정비에 대한 주민 인식 설문을 설계해 질문 순서가 응답에 주는 영향을 고려함.",
+     "sourceRef": "가상 PDF 29쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "동아리",
+     "text": "1년 동안 모은 탁도 자료를 강수량 자료와 함께 그래프로 그려 비가 온 뒤 이틀 동안 탁도가 높아진다는 점을 찾아 발표함.",
+     "sourceRef": "가상 PDF 27쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "교과세특",
+     "subject": "화학Ⅱ",
+     "text": "화학 평형을 배운 뒤 하천의 완충 작용을 탐구해, 석회암 지대 하천과 그렇지 않은 하천의 pH 변화 폭을 자료로 비교함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "자율",
+     "text": "학교 텃밭의 빗물 저장통 설치를 제안하고, 저장한 물의 수질을 한 달 동안 측정해 텃밭에 써도 되는지 판단 근거를 마련함.",
+     "sourceRef": "가상 PDF 26쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "행동특성",
+     "text": "자료를 끝까지 모으는 끈기가 있고 측정값이 이상하면 다시 재어 확인함. 동아리 기록장을 후배에게 넘길 때 사용법 안내문을 직접 씀.",
+     "sourceRef": "가상 PDF 31쪽"
+    }
+   ],
+   "grades": [
+    {
+     "termIndex": 1,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 2,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 3,
+     "subject": "문학",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "수학Ⅰ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 3,
+     "subject": "영어Ⅰ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 3,
+     "subject": "화학Ⅰ",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 1
+    },
+    {
+     "termIndex": 3,
+     "subject": "지구과학Ⅰ",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "독서",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 4,
+     "subject": "수학Ⅱ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "영어Ⅱ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "화학Ⅰ",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 1
+    },
+    {
+     "termIndex": 4,
+     "subject": "사회·문화",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 5,
+     "subject": "언어와 매체",
+     "subjectGroup": "국어",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "확률과 통계",
+     "subjectGroup": "수학",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "영어 독해와 작문",
+     "subjectGroup": "영어",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "화학Ⅱ",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 1
+    },
+    {
+     "termIndex": 5,
+     "subject": "환경",
+     "subjectGroup": "기술・가정/제2외국어/한문/교양",
+     "credits": 2,
+     "rank": 3
+    }
+   ],
+   "courses": [
+    {
+     "subject": "화학Ⅰ",
+     "termIndex": 3,
+     "status": "이수"
+    },
+    {
+     "subject": "지구과학Ⅰ",
+     "termIndex": 3,
+     "status": "이수"
+    },
+    {
+     "subject": "화학Ⅰ",
+     "termIndex": 4,
+     "status": "이수"
+    },
+    {
+     "subject": "사회·문화",
+     "termIndex": 4,
+     "status": "이수"
+    },
+    {
+     "subject": "화학Ⅱ",
+     "termIndex": 5,
+     "status": "이수"
+    },
+    {
+     "subject": "환경",
+     "termIndex": 5,
+     "status": "이수"
+    },
+    {
+     "subject": "생명과학Ⅰ",
+     "termIndex": 6,
+     "status": "이수예정"
+    }
+   ]
+  },
+  {
+   "alias": "학생F",
+   "hopeCareer": "초등교사",
+   "curriculum": "2015",
+   "profileType": "공동체 강점형",
+   "original": {
+    "academic": 69.67,
+    "career": 72.67,
+    "community": 87.33,
+    "type": "관계 중심형",
+    "sourceRef": "가상 PDF 7·13~15쪽"
+   },
+   "records": [
+    {
+     "termIndex": 1,
+     "area": "자율",
+     "text": "학급 반장으로 아침 자습 시간에 모둠별 질문 상자를 운영해, 친구들이 모르는 문제를 서로 풀어 주는 방식을 정착시킴.",
+     "sourceRef": "가상 PDF 26쪽"
+    },
+    {
+     "termIndex": 2,
+     "area": "동아리",
+     "text": "교육 봉사 동아리에서 지역 아동센터 초등학생에게 분수 개념을 가르치며 피자 그림 카드를 만들어 설명함.",
+     "sourceRef": "가상 PDF 27쪽"
+    },
+    {
+     "termIndex": 2,
+     "area": "행동특성",
+     "text": "갈등이 생기면 양쪽 이야기를 먼저 듣고 정리해 주는 역할을 자주 맡음.",
+     "sourceRef": "가상 PDF 31쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "교과세특",
+     "subject": "윤리와 사상",
+     "text": "공리주의와 의무론을 배우고 학급 규칙 정하기 사례에 두 관점을 적용해 어느 쪽이 소수 의견을 더 보호하는지 토론함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "동아리",
+     "text": "아동센터 수업에서 학생마다 이해 속도가 다르자 수준별 활동지 세 가지를 만들어 고르게 함.",
+     "sourceRef": "가상 PDF 27쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "자율",
+     "text": "학급 또래 상담 도우미로 전입생 적응 안내서를 만들고 첫 주 동안 점심을 함께하며 학교생활을 안내함.",
+     "sourceRef": "가상 PDF 26쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "진로",
+     "text": "초등교사의 수업 설계 과정을 조사하고, 아동센터 수업 계획안을 차시별 목표가 드러나게 고쳐 씀.",
+     "sourceRef": "가상 PDF 28쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "교과세특",
+     "subject": "교육학",
+     "text": "학습 동기 이론을 배운 뒤 아동센터 수업에서 칭찬 방식에 따라 과제 지속 시간이 달라지는지 관찰 기록을 남김.",
+     "sourceRef": "가상 PDF 30쪽"
+    }
+   ],
+   "grades": [
+    {
+     "termIndex": 1,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "문학",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "수학Ⅰ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 3,
+     "subject": "영어Ⅰ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 3,
+     "subject": "윤리와 사상",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "독서",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 4,
+     "subject": "수학Ⅱ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "영어Ⅱ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "생활과 윤리",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "언어와 매체",
+     "subjectGroup": "국어",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "확률과 통계",
+     "subjectGroup": "수학",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "영어 독해와 작문",
+     "subjectGroup": "영어",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "교육학",
+     "subjectGroup": "기술・가정/제2외국어/한문/교양",
+     "credits": 2,
+     "rank": 2
+    }
+   ],
+   "courses": [
+    {
+     "subject": "윤리와 사상",
+     "termIndex": 3,
+     "status": "이수"
+    },
+    {
+     "subject": "생활과 윤리",
+     "termIndex": 4,
+     "status": "이수"
+    },
+    {
+     "subject": "교육학",
+     "termIndex": 5,
+     "status": "이수"
+    }
+   ]
+  },
+  {
+   "alias": "학생G",
+   "hopeCareer": "간호사",
+   "curriculum": "2015",
+   "profileType": "3학년 재학형",
+   "original": {
+    "academic": 73.67,
+    "career": 76.67,
+    "community": 80,
+    "type": "실천 중심형",
+    "sourceRef": "가상 PDF 7·13~15쪽"
+   },
+   "records": [
+    {
+     "termIndex": 1,
+     "area": "교과세특",
+     "subject": "통합과학",
+     "text": "항상성을 배우고 운동 전후 맥박을 재어 회복 시간을 모둠별로 비교함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 2,
+     "area": "동아리",
+     "text": "보건 동아리에서 교내 응급 처치 안내판의 위치를 조사해 눈에 잘 띄지 않는 곳 두 군데를 찾아 옮기자고 건의함.",
+     "sourceRef": "가상 PDF 27쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "교과세특",
+     "subject": "생명과학Ⅰ",
+     "text": "면역 단원에서 백신의 원리를 조사하고 예방 접종 일정표가 그렇게 짜인 까닭을 항체 형성 시간과 연결해 설명함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "교과세특",
+     "subject": "보건",
+     "text": "감염병 예방 수업에서 손 씻기 전후 배지 실험을 설계하고 비누 종류에 따른 차이를 확인함.",
+     "sourceRef": "가상 PDF 29쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "진로",
+     "text": "병원 견학에서 간호 기록의 중요성을 듣고, 보건 동아리 활동 기록 양식을 날짜와 관찰 내용이 분리되도록 고침.",
+     "sourceRef": "가상 PDF 28쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "교과세특",
+     "subject": "생명과학Ⅱ",
+     "text": "신경계 단원에서 반사 반응 시간을 재는 실험을 하고 수면 시간과의 관계를 자료로 정리함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "자율",
+     "text": "학급 건강 도우미로 체육 시간 전 준비 운동 순서를 안내하고 다친 친구를 보건실로 안내하는 절차를 정리함.",
+     "sourceRef": "가상 PDF 26쪽"
+    }
+   ],
+   "grades": [
+    {
+     "termIndex": 1,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "문학",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "수학Ⅰ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 3,
+     "subject": "영어Ⅰ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 3,
+     "subject": "생명과학Ⅰ",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 4,
+     "subject": "독서",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 4,
+     "subject": "수학Ⅱ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "영어Ⅱ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 2
+    },
+    {
+     "termIndex": 4,
+     "subject": "생명과학Ⅰ",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 4,
+     "subject": "보건",
+     "subjectGroup": "기술・가정/제2외국어/한문/교양",
+     "credits": 2,
+     "rank": 3
+    },
+    {
+     "termIndex": 5,
+     "subject": "언어와 매체",
+     "subjectGroup": "국어",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "확률과 통계",
+     "subjectGroup": "수학",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "영어 독해와 작문",
+     "subjectGroup": "영어",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 5,
+     "subject": "생명과학Ⅱ",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    }
+   ],
+   "courses": [
+    {
+     "subject": "생명과학Ⅰ",
+     "termIndex": 3,
+     "status": "이수"
+    },
+    {
+     "subject": "생명과학Ⅰ",
+     "termIndex": 4,
+     "status": "이수"
+    },
+    {
+     "subject": "보건",
+     "termIndex": 4,
+     "status": "이수"
+    },
+    {
+     "subject": "생명과학Ⅱ",
+     "termIndex": 5,
+     "status": "이수"
+    },
+    {
+     "subject": "보건",
+     "termIndex": 6,
+     "status": "이수예정"
+    }
+   ]
+  },
+  {
+   "alias": "학생H",
+   "hopeCareer": "방송 작가",
+   "curriculum": "2015",
+   "profileType": "성적 하락형",
+   "original": {
+    "academic": 67.67,
+    "career": 76,
+    "community": 73,
+    "type": "표현 중심형",
+    "sourceRef": "가상 PDF 7·13~15쪽"
+   },
+   "records": [
+    {
+     "termIndex": 1,
+     "area": "교과세특",
+     "subject": "국어",
+     "text": "시의 화자를 바꾸어 다시 쓰는 활동에서 같은 장면을 아이의 눈으로 옮겨 써 시점에 따라 정서가 달라짐을 보임.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 1,
+     "area": "동아리",
+     "text": "방송부에서 아침 방송 원고를 쓰며 30초 안에 공지 세 개를 전하는 문장 길이를 연습함.",
+     "sourceRef": "가상 PDF 27쪽"
+    },
+    {
+     "termIndex": 2,
+     "area": "진로",
+     "text": "방송 작가 특강을 듣고 구성안과 대본의 차이를 정리해 방송부 원고 양식에 구성안 칸을 더함.",
+     "sourceRef": "가상 PDF 28쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "교과세특",
+     "subject": "문학",
+     "text": "소설의 서술자와 시점을 배운 뒤 짧은 라디오 극 대본으로 바꾸며 서술을 대사와 효과음으로 옮기는 방법을 탐구함.",
+     "sourceRef": "가상 PDF 30쪽"
+    },
+    {
+     "termIndex": 3,
+     "area": "동아리",
+     "text": "방송부 축제 영상의 내레이션 원고를 맡아 장면마다 문장 길이를 맞추어 편집 담당과 시간을 조율함.",
+     "sourceRef": "가상 PDF 27쪽"
+    },
+    {
+     "termIndex": 4,
+     "area": "교과세특",
+     "subject": "미디어 이해",
+     "text": "뉴스와 예능 자막의 문체 차이를 조사해 같은 사건을 두 문체로 써 보고 시청자 반응을 짧은 설문으로 비교함.",
+     "sourceRef": "가상 PDF 29쪽"
+    },
+    {
+     "termIndex": 5,
+     "area": "행동특성",
+     "text": "글쓰기에 몰두하는 시간이 길어 교과 학습 계획이 밀리기도 하나, 2학기에는 주간 계획표를 쓰며 균형을 찾으려 노력함.",
+     "sourceRef": "가상 PDF 31쪽"
+    }
+   ],
+   "grades": [
+    {
+     "termIndex": 1,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 1,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 1,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 2,
+     "subject": "국어",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "수학",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "영어",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "한국사",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 2
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합사회",
+     "subjectGroup": "사회",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 2,
+     "subject": "통합과학",
+     "subjectGroup": "과학",
+     "credits": 3,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "문학",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 3,
+     "subject": "수학Ⅰ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "영어Ⅰ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 3,
+     "subject": "문학",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 4,
+     "subject": "독서",
+     "subjectGroup": "국어",
+     "credits": 4,
+     "rank": 4
+    },
+    {
+     "termIndex": 4,
+     "subject": "수학Ⅱ",
+     "subjectGroup": "수학",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 4,
+     "subject": "영어Ⅱ",
+     "subjectGroup": "영어",
+     "credits": 4,
+     "rank": 3
+    },
+    {
+     "termIndex": 4,
+     "subject": "미디어 이해",
+     "subjectGroup": "기술・가정/제2외국어/한문/교양",
+     "credits": 2,
+     "rank": 3
+    },
+    {
+     "termIndex": 5,
+     "subject": "언어와 매체",
+     "subjectGroup": "국어",
+     "credits": 3,
+     "rank": 4
+    },
+    {
+     "termIndex": 5,
+     "subject": "확률과 통계",
+     "subjectGroup": "수학",
+     "credits": 3,
+     "rank": 4
+    },
+    {
+     "termIndex": 5,
+     "subject": "영어 독해와 작문",
+     "subjectGroup": "영어",
+     "credits": 3,
+     "rank": 4
+    },
+    {
+     "termIndex": 5,
+     "subject": "고전 읽기",
+     "subjectGroup": "국어",
+     "credits": 3,
+     "rank": 5
+    }
+   ],
+   "courses": [
+    {
+     "subject": "문학",
+     "termIndex": 3,
+     "status": "이수"
+    },
+    {
+     "subject": "미디어 이해",
+     "termIndex": 4,
+     "status": "이수"
+    },
+    {
+     "subject": "고전 읽기",
+     "termIndex": 5,
+     "status": "이수"
+    }
+   ]
+  }
+ ]
 }

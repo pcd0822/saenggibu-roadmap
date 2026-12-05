@@ -1,8 +1,11 @@
 import { create } from 'zustand'
 import type { Evidence, Settings, Step, StudentDetail, StudentSummary } from '@shared/types'
+import type { ImportDraft } from '../../import/consultPdf'
+
+export type EditorInit = { kind: 'import'; draft: ImportDraft & { alias: string } } | { kind: 'new'; alias: string } | { kind: 'edit'; id: number }
 
 export type AnalyzeTab = 'story' | 'competency' | 'design' | 'roadmap'
-export type View = 'student' | 'library'
+export type View = 'student' | 'library' | 'editor'
 
 interface AppState {
   settings: Settings | null
@@ -18,6 +21,7 @@ interface AppState {
   panelOpen: boolean
   settingsOpen: boolean
   toast: string | null
+  editor: EditorInit | null
 
   init: () => Promise<void>
   select: (id: number) => Promise<void>
@@ -32,6 +36,9 @@ interface AppState {
   updateSettings: (patch: Partial<Settings>) => Promise<void>
   refreshSettings: () => Promise<void>
   notify: (msg: string) => void
+  openEditor: (e: EditorInit) => void
+  closeEditor: (savedId?: number) => Promise<void>
+  importPdf: (file?: File) => Promise<void>
 }
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined
@@ -50,6 +57,7 @@ export const useApp = create<AppState>((set, get) => ({
   panelOpen: true,
   settingsOpen: false,
   toast: null,
+  editor: null,
 
   init: async () => {
     const [settings, students] = await Promise.all([window.api.getSettings(), window.api.listStudents()])
@@ -96,5 +104,26 @@ export const useApp = create<AppState>((set, get) => ({
     clearTimeout(toastTimer)
     set({ toast: msg })
     toastTimer = setTimeout(() => set({ toast: null }), 2000)
+  },
+
+  openEditor: (editor) => set({ editor, view: 'editor', evidence: null }),
+
+  closeEditor: async (savedId) => {
+    const students = await window.api.listStudents()
+    const fresh = get().editor?.kind !== 'edit' && savedId != null
+    set({ students, editor: null, view: 'student', ...(fresh ? { step: 'diagnose' as Step } : {}) })
+    const id = savedId ?? get().selectedId
+    if (id != null && students.some((s) => s.id === id)) await get().select(id)
+    else if (students[0]) await get().select(students[0].id)
+    else set({ selectedId: null, detail: null })
+  },
+
+  importPdf: async (file) => {
+    try {
+      const draft = file ? await window.api.importFromFile(file) : await window.api.pickPdf()
+      if (draft) get().openEditor({ kind: 'import', draft })
+    } catch (e) {
+      get().notify('가져오지 못했습니다: ' + (e instanceof Error ? e.message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '') : String(e)))
+    }
   }
 }))

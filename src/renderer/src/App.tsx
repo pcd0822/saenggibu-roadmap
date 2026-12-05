@@ -10,6 +10,7 @@ import { Counsel } from './screens/Counsel'
 import { Content } from './screens/Content'
 import { STEPS } from '@shared/types'
 import { Library } from './screens/Library'
+import { StudentEditor } from './screens/StudentEditor'
 
 export function App(): React.JSX.Element {
   const { init, step, view, detail, settings, panelOpen, toast, settingsOpen } = useApp()
@@ -45,13 +46,23 @@ export function App(): React.JSX.Element {
   if (!settings) return <div className="boot">불러오는 중</div>
 
   return (
-    <div className={'shell' + (panelOpen ? ' with-panel' : '')}>
+    <div
+      className={'shell' + (panelOpen && view !== 'editor' ? ' with-panel' : '')}
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => {
+        e.preventDefault()
+        const f = e.dataTransfer.files[0]
+        if (f && f.name.toLowerCase().endsWith('.pdf')) void useApp.getState().importPdf(f)
+      }}
+    >
       <Sidebar />
       <div className="main">
         {view === 'student' && <TopBar />}
         <main className="content" aria-live="polite">
           {view === 'library' ? (
             <Library />
+          ) : view === 'editor' ? (
+            <StudentEditor />
           ) : !detail ? (
             <EmptyStudents />
           ) : step === 'diagnose' ? (
@@ -65,7 +76,7 @@ export function App(): React.JSX.Element {
           )}
         </main>
       </div>
-      {panelOpen && <EvidencePanel />}
+      {panelOpen && view !== 'editor' && <EvidencePanel />}
       {settingsOpen && <SettingsDialog />}
       <div className="toast-zone" role="status">
         {toast && <div className="toast">{toast}</div>}
@@ -75,13 +86,13 @@ export function App(): React.JSX.Element {
 }
 
 function EmptyStudents(): React.JSX.Element {
-  const { updateSettings, settings } = useApp()
+  const { updateSettings, settings, importPdf } = useApp()
   return (
     <section className="empty">
       <h2>학생이 없습니다</h2>
       <p>컨설팅 PDF를 가져오거나, 연구용 시연 모드로 가상 학생을 불러오세요.</p>
       <div className="row">
-        <button className="btn" disabled title="가져오기 기능은 다음 단계에서 열립니다">
+        <button className="btn" onClick={() => void importPdf()}>
           PDF 가져오기
         </button>
         {!settings?.demoMode && (
