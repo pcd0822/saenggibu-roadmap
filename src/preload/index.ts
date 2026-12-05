@@ -80,7 +80,19 @@ const api = {
   deleteLog: (sid: number, id: number): Promise<CounselLog[]> => ipcRenderer.invoke('counsel:delete', sid, id),
   exportDoc: (req: ExportReq): Promise<{ path: string } | null> => ipcRenderer.invoke('export:doc', req),
   revealFile: (p: string): Promise<void> => ipcRenderer.invoke('export:reveal', p),
-  listDeliverables: (sid: number): Promise<{ id: number; kind: string; asOf: number; options: string; filePath: string; createdAt: string; exists: boolean }[]> => ipcRenderer.invoke('deliverables:list', sid)
+  listDeliverables: (sid: number): Promise<{ id: number; kind: string; asOf: number; options: string; filePath: string; createdAt: string; exists: boolean }[]> => ipcRenderer.invoke('deliverables:list', sid),
+
+  // 자료 관리·잠금
+  demoReferencePath: (): Promise<string> => ipcRenderer.invoke('demo:referencePath'),
+  timingSummary: (): Promise<{ sessions: number; steps: { step: string; n: number; mean: number; median: number }[] }> => ipcRenderer.invoke('data:timingSummary'),
+  exportTimings: (): Promise<{ path: string } | null> => ipcRenderer.invoke('data:timingsCsv'),
+  backup: (pw: string): Promise<{ path: string } | null> => ipcRenderer.invoke('data:backup', pw),
+  restore: (pw: string): Promise<{ ok: true } | null> => ipcRenderer.invoke('data:restore', pw),
+  wipeAll: (confirmText: string): Promise<{ ok: true }> => ipcRenderer.invoke('data:wipeAll', confirmText),
+  pendingResult: (): Promise<'wiped' | 'restored' | null> => ipcRenderer.invoke('data:pending'),
+  hasPin: (): Promise<boolean> => ipcRenderer.invoke('lock:hasPin'),
+  setPin: (pin: string | null): Promise<void> => ipcRenderer.invoke('lock:setPin', pin),
+  verifyPin: (pin: string): Promise<boolean> => ipcRenderer.invoke('lock:verify', pin)
 }
 
 export type Api = typeof api

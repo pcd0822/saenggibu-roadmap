@@ -64,7 +64,7 @@ export const useApp = create<AppState>((set, get) => ({
   view: 'student',
   analyzeTab: 'story',
   evidence: null,
-  panelOpen: true,
+  panelOpen: false, // 근거를 열 때 저절로 열린다(화면을 넓게 쓰도록 처음엔 닫음)
   settingsOpen: false,
   toast: null,
   editor: null,

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useApp } from '../store'
 import { AiSettings } from './AiSettings'
+import { DataSettings } from './DataSettings'
 
 const FOLDERS = ['01_입결', '02_모집요강', '03_기재요령', '04_컨설팅자료', '05_기타']
 
@@ -47,6 +48,18 @@ export function SettingsDialog(): React.JSX.Element | null {
           <button className="btn" onClick={() => void pick()}>
             폴더 고르기
           </button>
+          {settings.demoMode && (
+            <button
+              className="btn ghost"
+              onClick={async () => {
+                await updateSettings({ referenceFolder: await window.api.demoReferencePath() })
+                void window.api.folderChanged()
+                notify('시연용 가상 자료 폴더를 지정했습니다')
+              }}
+            >
+              시연용 가상 자료 쓰기
+            </button>
+          )}
         </div>
         <p className="hint">
           권장 하위 폴더: {FOLDERS.map((f) => <code key={f}>{f}</code>)}. 폴더가 없어도 동작하고, 빈 자료는 자료 점검 화면에서 알려 줍니다.
@@ -113,6 +126,8 @@ export function SettingsDialog(): React.JSX.Element | null {
         </p>
         <AiSettings />
       </section>
+
+      {!first && <DataSettings />}
 
       <footer className="dialog-foot">
         <button className="btn primary" autoFocus onClick={() => void close()}>

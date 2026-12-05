@@ -541,3 +541,19 @@ label.inline select { height: 30px; border: 1px solid var(--line-strong); border
 .modal-foot { display: flex; gap: 8px; padding: 12px 22px; border-top: 1px solid var(--line); }
 .doc-preview-box { width: 100%; overflow: hidden; }
 .doc-preview-box .doc-preview { width: auto; }
+
+/* ---------- M7 잠금·자료 관리 ---------- */
+.lock { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: grid; place-items: center; }
+.lock-box { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 320px; text-align: center; }
+.lock-box h2 { font-size: var(--fs-xl); }
+.lock-box p { margin: 0; }
+.lock-err { color: var(--danger); font-size: var(--fs-sm); }
+.field.pin { width: 160px; text-align: center; letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
+.lock-box .field.pin { width: 200px; height: 40px; font-size: var(--fs-lg); }
+.table.compact th, .table.compact td { padding: 4px 8px; font-size: var(--fs-sm); }
+.setting .row + .row { margin-top: 8px; }
+.danger-zone h3 { color: var(--danger); }
+.btn.danger { border-color: var(--danger); color: var(--danger); background: var(--surface); }
+.btn.danger:not(:disabled):hover { background: var(--danger); color: #fff; }
+.warn-text { color: var(--warn); }
+.field.pin:placeholder-shown { letter-spacing: normal; }

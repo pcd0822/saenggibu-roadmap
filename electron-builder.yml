@@ -1,0 +1,31 @@
+# 윈도 설치 파일(NSIS). 전자 서명은 없다(연구용 시제품) — 처음 실행 때 SmartScreen 안내가 뜰 수 있다.
+appId: kr.deulssam.saenggibu-roadmap
+productName: 생기부 로드맵
+artifactName: saenggibu-roadmap-setup-${version}.${ext}
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**
+  - package.json
+  - "!**/*.map"
+# 시연용 가상 자료 폴더(지어낸 입결·요강)만 함께 싣는다. 실제 자료는 넣지 않는다.
+extraResources:
+  - from: sample-data/reference
+    to: demo-reference
+  - from: reference-template
+    to: reference-template
+asarUnpack: []
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: 생기부 로드맵
+  uninstallDisplayName: 생기부 로드맵
+  deleteAppDataOnUninstall: false
+publish: null

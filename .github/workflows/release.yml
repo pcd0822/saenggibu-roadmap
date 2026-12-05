@@ -1,0 +1,40 @@
+# v* 태그를 올리면 윈도 설치 파일을 만들어 GitHub 릴리스 초안에 붙인다.
+# 시험·자료 검사(학생 정보가 든 파일이 없는지)를 먼저 통과해야 만든다.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:data
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run dist
+      - name: 릴리스 초안에 설치 파일 붙이기
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: |
+            release/*.exe
+            release/*.blockmap
+      - name: 수동 실행이면 내려받기 파일로 남기기
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: saenggibu-roadmap-setup
+          path: release/*.exe

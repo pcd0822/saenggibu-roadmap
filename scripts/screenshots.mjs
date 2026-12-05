@@ -147,6 +147,7 @@ try {
       return { canceled: false, filePath: dir + '/' + name }
     }
   }, exportDir)
+  if (await win.locator('[aria-label="근거 보기 닫기"]').count()) await win.click('[aria-label="근거 보기 닫기"]')
   await win.keyboard.press('Control+3')
   await win.waitForSelector('.counsel-grid iframe')
   await win.click('.counsel-log .btn >> text=새 일지')
@@ -179,6 +180,24 @@ try {
   await win.waitForSelector('.modal.tmpl')
   await shot('25-templates')
   await win.keyboard.press('Escape')
+
+  // 설정 › 자료 관리, 화면 잠금(PIN)
+  await win.click('.side-link >> text=설정')
+  await win.waitForSelector('.danger-zone')
+  await win.fill('.setting input[aria-label="새 PIN"]', '2468')
+  await win.click('.setting .btn >> text=PIN 정하기')
+  await win.waitForSelector('.setting .btn >> text=PIN 바꾸기')
+  await win.evaluate(() => document.querySelector('.danger-zone')?.scrollIntoView({ block: 'end' }))
+  await shot('26-settings-data')
+  await win.keyboard.press('Control+l')
+  await win.waitForSelector('.lock')
+  await win.fill('.lock input', '1111')
+  await win.click('.lock .btn')
+  await win.waitForSelector('.lock-err')
+  await shot('27-lock')
+  await win.fill('.lock input', '2468')
+  await win.click('.lock .btn')
+  await win.waitForSelector('.lock', { state: 'detached' })
 } finally {
   await app.close()
   rmSync(dataDir, { recursive: true, force: true })

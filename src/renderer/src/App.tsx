@@ -4,6 +4,7 @@ import { Sidebar } from './components/Sidebar'
 import { TopBar } from './components/TopBar'
 import { EvidencePanel } from './components/EvidencePanel'
 import { SettingsDialog } from './components/SettingsDialog'
+import { ScreenLock } from './components/ScreenLock'
 import { Diagnose } from './screens/Diagnose'
 import { Analyze } from './screens/Analyze'
 import { Counsel } from './screens/Counsel'
@@ -16,7 +17,11 @@ export function App(): React.JSX.Element {
   const { init, step, view, detail, settings, panelOpen, toast, settingsOpen } = useApp()
 
   useEffect(() => {
-    void init()
+    void init().then(async () => {
+      const p = await window.api.pendingResult()
+      if (p === 'restored') useApp.getState().notify('백업에서 자료를 되살렸습니다.')
+      if (p === 'wiped') useApp.getState().notify('모든 자료를 지웠습니다.')
+    })
   }, [init])
 
   // 키보드: Ctrl+1~4 단계, Ctrl+K 학생 검색, ↑↓ 학생 이동(입력 칸 밖에서)
@@ -78,6 +83,7 @@ export function App(): React.JSX.Element {
       </div>
       {panelOpen && view !== 'editor' && <EvidencePanel />}
       {settingsOpen && <SettingsDialog />}
+      <ScreenLock />
       <div className="toast-zone" role="status">
         {toast && (
           <div className="toast">

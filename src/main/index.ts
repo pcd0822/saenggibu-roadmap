@@ -14,6 +14,7 @@ import { registerStudentIpc } from './studentIpc'
 import { registerAnalysisIpc } from './analysisIpc'
 import { registerPlanIpc } from './planIpc'
 import { registerExportIpc } from './exportIpc'
+import { applyPending, registerDataIpc } from './dataIpc'
 import { initSecrets } from './secrets'
 
 // 시험·화면 캡처는 SGB_DATA_DIR 로 앱 데이터 폴더를 따로 둔다(사용자 데이터와 섞지 않음).
@@ -75,6 +76,8 @@ function registerIpc(): void {
   ipcMain.handle('timing:record', (_e, sessionId: string, step: string, startedAt: string, endedAt: string) =>
     recordTiming(db, sessionId, step, startedAt, endedAt)
   )
+  // 시연용 가상 자료 폴더(설치본은 resources/demo-reference, 개발 중엔 sample-data/reference)
+  ipcMain.handle('demo:referencePath', () => (app.isPackaged ? join(process.resourcesPath, 'demo-reference') : join(app.getAppPath(), 'sample-data', 'reference')))
   ipcMain.handle('dialog:pickFolder', async () => {
     const r = await dialog.showOpenDialog({ title: '자료 폴더 고르기', properties: ['openDirectory'] })
     return r.canceled ? null : r.filePaths[0]
@@ -84,6 +87,7 @@ function registerIpc(): void {
 app.whenReady().then(() => {
   const dir = app.getPath('userData')
   mkdirSync(dir, { recursive: true })
+  const pending = applyPending(dir) // 기다리던 복원·지우기
   db = openDb(join(dir, 'saenggibu.db'))
   initSecrets(dir)
   ensureDemoData()
@@ -93,6 +97,8 @@ app.whenReady().then(() => {
   registerAnalysisIpc(db)
   registerPlanIpc(db)
   registerExportIpc(db, () => mainWin)
+  registerDataIpc(db, () => mainWin)
+  ipcMain.handle('data:pending', () => pending)
   createWindow()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
