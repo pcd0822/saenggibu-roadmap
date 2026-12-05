@@ -3,6 +3,9 @@ import { contextBridge, ipcRenderer, webUtils } from 'electron'
 import type { ImportDraft } from '../import/consultPdf'
 import type { StudentData } from '../main/db'
 import type { CsvGrade } from '../core/csv'
+import type { AssessRow, AiStoryMeta } from '../main/assess'
+import type { Link } from '../core/storyline'
+import type { Level } from '../core/competency'
 import type { AgentAnswer, DocRow, IndexProgress, SearchHit, SendPreview, Settings, StudentDetail, StudentSummary } from '@shared/types'
 
 const api = {
@@ -46,7 +49,15 @@ const api = {
   deleteStudent: (id: number): Promise<void> => ipcRenderer.invoke('student:delete', id),
   nextAlias: (): Promise<string> => ipcRenderer.invoke('student:nextAlias'),
   pickGradeCsv: (): Promise<{ grades: CsvGrade[]; errors: string[] } | null> => ipcRenderer.invoke('grades:pickCsv'),
-  parseGradeText: (t: string): Promise<{ grades: CsvGrade[]; errors: string[] }> => ipcRenderer.invoke('grades:parseText', t)
+  parseGradeText: (t: string): Promise<{ grades: CsvGrade[]; errors: string[] }> => ipcRenderer.invoke('grades:parseText', t),
+
+  // 분석
+  getAnalysis: (studentId: number): Promise<{ assessments: AssessRow[]; ai: { links: Link[]; meta: AiStoryMeta } | null }> => ipcRenderer.invoke('analysis:get', studentId),
+  setLevel: (a: { studentId: number; asOf: number; item: string; level: Level; note?: string; evidenceIds?: number[] }): Promise<AssessRow[]> => ipcRenderer.invoke('assess:set', a),
+  revertLevel: (a: { studentId: number; asOf: number; item: string; level: Level }): Promise<AssessRow[]> => ipcRenderer.invoke('assess:revert', a),
+  previewAnalysis: (studentId: number, asOf: number): Promise<{ provider: string; model: string; system: string; user: string; replaced: { token: string; kind: string }[] } | null> => ipcRenderer.invoke('analysis:previewAi', studentId, asOf),
+  runAnalysis: (studentId: number, asOf: number): Promise<{ ok: boolean; error?: string; links?: number; items?: number; dropped?: number }> => ipcRenderer.invoke('analysis:runAi', studentId, asOf),
+  cancelAnalysis: (): Promise<void> => ipcRenderer.invoke('analysis:cancel')
 }
 
 export type Api = typeof api

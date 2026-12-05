@@ -1,6 +1,13 @@
 import { create } from 'zustand'
 import type { Evidence, Settings, Step, StudentDetail, StudentSummary } from '@shared/types'
 import type { ImportDraft } from '../../import/consultPdf'
+import type { AssessRow, AiStoryMeta } from '../../main/assess'
+import type { Link } from '../../core/storyline'
+
+export interface AnalysisState {
+  assessments: AssessRow[]
+  ai: { links: Link[]; meta: AiStoryMeta } | null
+}
 
 export type EditorInit = { kind: 'import'; draft: ImportDraft & { alias: string } } | { kind: 'new'; alias: string } | { kind: 'edit'; id: number }
 
@@ -22,6 +29,7 @@ interface AppState {
   settingsOpen: boolean
   toast: string | null
   editor: EditorInit | null
+  analysis: AnalysisState | null
 
   init: () => Promise<void>
   select: (id: number) => Promise<void>
@@ -39,6 +47,8 @@ interface AppState {
   openEditor: (e: EditorInit) => void
   closeEditor: (savedId?: number) => Promise<void>
   importPdf: (file?: File) => Promise<void>
+  loadAnalysis: () => Promise<void>
+  setAssessments: (rows: AssessRow[]) => void
 }
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined
@@ -58,6 +68,7 @@ export const useApp = create<AppState>((set, get) => ({
   settingsOpen: false,
   toast: null,
   editor: null,
+  analysis: null,
 
   init: async () => {
     const [settings, students] = await Promise.all([window.api.getSettings(), window.api.listStudents()])
@@ -70,7 +81,7 @@ export const useApp = create<AppState>((set, get) => ({
     // 학생을 바꾸면 기준 시점은 그 학생의 마지막 기록 학기로 맞춘다
     const asOf = s && s.lastTermIndex > 0 ? s.lastTermIndex : 6
     const detail = await window.api.getStudent(id, asOf)
-    set({ selectedId: id, asOf, detail, evidence: null, view: 'student' })
+    set({ selectedId: id, asOf, detail, evidence: null, view: 'student', analysis: await window.api.getAnalysis(id) })
   },
 
   setAsOf: async (asOf) => {
@@ -117,6 +128,13 @@ export const useApp = create<AppState>((set, get) => ({
     else if (students[0]) await get().select(students[0].id)
     else set({ selectedId: null, detail: null })
   },
+
+  loadAnalysis: async () => {
+    const id = get().selectedId
+    if (id != null) set({ analysis: await window.api.getAnalysis(id) })
+  },
+
+  setAssessments: (rows) => set((s) => ({ analysis: { ai: s.analysis?.ai ?? null, assessments: rows } })),
 
   importPdf: async (file) => {
     try {

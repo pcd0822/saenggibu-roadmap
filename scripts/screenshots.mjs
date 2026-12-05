@@ -88,6 +88,28 @@ try {
   await win.click('.editor-head .btn.primary')
   await win.waitForSelector('.editor', { state: 'detached' })
   await shot('13-imported-student')
+
+  // 연결도: 교과 융합형 학생E, 연결선 하나를 눌러 두 원문 보기
+  await win.click('.student-row >> text=학생E')
+  await win.keyboard.press('Control+2')
+  await win.click('.tab >> nth=0')
+  await win.waitForSelector('.sm-links path.lk')
+  await win.hover('.piece >> nth=3')
+  await shot('14-storymap-links')
+  await win.evaluate(() => document.querySelector('.sm-links .lk-hit')?.dispatchEvent(new MouseEvent('click', { bubbles: true })))
+  await win.mouse.move(5, 5)
+  await shot('15-storymap-link-evidence')
+
+  // 역량 진단: 수준을 고치면 까닭 입력 줄이 열린다
+  await win.click('.tab >> nth=1')
+  const lv = win.locator('select.level').nth(2)
+  await lv.selectOption((await lv.inputValue()) === '보완' ? '보통' : '보완')
+  await win.fill('.pending-row input', '동아리 측정 기록을 1년 동안 이어 감')
+  await shot('16-competency-edit')
+  await win.click('.pending-row .btn.primary')
+  await win.click('.table.items .link-btn.small >> nth=2')
+  await win.evaluate(() => document.querySelector('.history')?.scrollIntoView({ block: 'end' }))
+  await shot('17-competency-history')
 } finally {
   await app.close()
   rmSync(dataDir, { recursive: true, force: true })

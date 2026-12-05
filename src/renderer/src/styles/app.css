@@ -363,3 +363,58 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .flag { display: inline-block; margin-top: 4px; font-size: var(--fs-xs); font-weight: 600; color: var(--warn); }
 .small-note { display: block; margin-top: 2px; font-size: var(--fs-xs); }
 .empty-cell { text-align: center; padding: 20px !important; }
+
+/* ---------- M4 연결도: 선 겹침층 ---------- */
+.storymap { position: relative; }
+.sm-links { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.sm-links .lk-hit { stroke: transparent; stroke-width: 10; fill: none; pointer-events: stroke; cursor: pointer; }
+.sm-links .arr { fill: var(--accent); }
+.lk.repeat { stroke: var(--ink-3); stroke-dasharray: 1 4; stroke-linecap: round; }
+.lk.c-높음 { stroke-width: 2.4; }
+.lk.c-중간 { stroke-width: 1.6; }
+.lk.c-낮음 { stroke-width: 1; opacity: 0.75; }
+.lk-g { transition: opacity 160ms var(--ease); }
+.lk-g.dim { opacity: 0.12; }
+.lk-g.lit .lk { stroke-width: 2.6; opacity: 1; }
+.lk-g:hover .lk { stroke-width: 3; }
+.piece { position: relative; z-index: 1; }
+.piece.iso { border-left: 1px dashed var(--ink-3); padding-left: 9px; background: var(--bg); }
+.piece.focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.legend-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 2px 4px; font: inherit; color: inherit; cursor: pointer; border-radius: var(--radius); }
+.legend-btn:hover { background: var(--bg); }
+.legend-btn.off { color: var(--ink-3); text-decoration: line-through; }
+.legend-btn.off svg { opacity: 0.3; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 5px 12px; font: inherit; font-size: var(--fs-sm); color: var(--ink-2); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line-strong); }
+.seg button.on { background: var(--accent-wash); color: var(--accent); font-weight: 650; }
+.seg button:disabled { color: var(--ink-3); cursor: not-allowed; }
+.metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 6px; border-top: 1px solid var(--line); }
+.metrics > div { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+.metrics dt { font-size: var(--fs-xs); color: var(--ink-3); }
+.metrics dd { margin: 2px 0 0; font-size: var(--fs-xl); font-weight: 650; text-align: left; }
+.metrics dd small { font-size: var(--fs-sm); font-weight: 500; color: var(--ink-3); }
+.storymap-wrap .note { margin: 0 0 10px; }
+.ai-bar { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* ---------- M4 역량 진단 ---------- */
+.competency-screen { display: flex; flex-direction: column; gap: 16px; }
+.radar .shape.app { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.sw-list { list-style: none; margin: 0 0 12px; padding: 0; font-size: var(--fs-sm); }
+.sw-list li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.link-btn { border: 0; background: none; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-3); }
+.link-btn:hover { text-decoration-color: var(--accent); }
+.link-btn.small { font-size: var(--fs-xs); color: var(--ink-2); }
+.table.items td { vertical-align: middle; }
+.table.items td.reason { font-size: var(--fs-xs); color: var(--ink-2); white-space: normal; max-width: 420px; }
+select.level { height: 28px; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); font-weight: 650; font-size: var(--fs-sm); }
+select.level.lv-강점 { color: var(--accent); border-color: var(--accent-3); }
+select.level.lv-보완 { color: var(--warn); }
+tr.by-teacher td:first-of-type { box-shadow: inset 3px 0 0 var(--accent); }
+tr.pending-row td { background: var(--accent-wash); }
+.history { margin-top: 10px; font-size: var(--fs-sm); }
+.history ol { margin: 4px 0 0; padding-left: 20px; color: var(--ink-2); }
+.panel-part { margin-top: 12px; }
+.panel-part h4 { margin: 0 0 4px; font-size: var(--fs-sm); }
+.panel-part blockquote { margin: 0; }
+.panel-src, .panel-note { font-size: var(--fs-xs); color: var(--ink-2); margin: 4px 0 0; }

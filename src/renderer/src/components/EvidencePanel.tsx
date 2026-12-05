@@ -15,10 +15,18 @@ export function EvidencePanel(): React.JSX.Element {
       </div>
       {evidence ? (
         <div className="panel-body">
-          <p className="panel-kind">{evidence.kind === 'record' ? '생기부 기록' : evidence.kind === 'doc' ? '자료 폴더' : '메모'}</p>
+          <p className="panel-kind">{evidence.kind === 'record' ? '생기부 기록' : evidence.kind === 'doc' ? '자료 폴더' : evidence.kind === 'link' ? '분석 근거' : '메모'}</p>
           <h3>{evidence.title}</h3>
-          <blockquote className={evidence.kind === 'doc' ? 'doc' : undefined}>{evidence.body}</blockquote>
-          <dl className="meta">
+          {evidence.body && <p className={evidence.kind === 'link' ? 'panel-note' : undefined}>{evidence.kind === 'link' ? evidence.body : null}</p>}
+          {evidence.kind !== 'link' && <blockquote className={evidence.kind === 'doc' ? 'doc' : undefined}>{evidence.body}</blockquote>}
+          {evidence.parts?.map((p, i) => (
+            <div key={i} className="panel-part">
+              <h4>{p.title}</h4>
+              <blockquote>{p.body}</blockquote>
+              {p.source && <p className="panel-src">{p.source}</p>}
+            </div>
+          ))}
+          {evidence.kind !== 'link' && <dl className="meta">
             <dt>원문 위치</dt>
             <dd>{evidence.source ?? '자료에서 확인되지 않음'}</dd>
             {evidence.kind === 'record' && (
@@ -29,7 +37,7 @@ export function EvidencePanel(): React.JSX.Element {
                 </dd>
               </>
             )}
-          </dl>
+          </dl>}
         </div>
       ) : (
         <p className="panel-empty">

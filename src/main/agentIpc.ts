@@ -116,6 +116,16 @@ export function registerAgentIpc(db: DatabaseSync, getWin: () => BrowserWindow |
   }
 
   function makeProvider(): { provider: Provider | null; model: string; error?: string } {
+    return providerFor(db)
+  }
+
+  startWatch()
+  if (getSettings(db).referenceFolder) setTimeout(() => void reindex(), 1500)
+}
+
+/** 설정에 맞는 AI 공급자. 꺼져 있거나 키가 없으면 provider 는 null 이고 error 에 까닭 */
+export function providerFor(db: DatabaseSync): { provider: Provider | null; model: string; error?: string } {
+  {
     const s = getSettings(db)
     const p: AiProvider = s.aiProvider
     if (p === 'none') return { provider: null, model: '', error: 'AI 연결이 꺼져 있습니다. 설정에서 AI 를 고르세요.' }
@@ -129,9 +139,6 @@ export function registerAgentIpc(db: DatabaseSync, getWin: () => BrowserWindow |
       return { provider: null, model, error: e instanceof Error ? e.message : String(e) }
     }
   }
-
-  startWatch()
-  if (getSettings(db).referenceFolder) setTimeout(() => void reindex(), 1500)
 }
 
 /** 가명 처리할 낱말: 설정의 낱말(학교·교사 등) + 학생 실명(암호화 저장분) */
@@ -142,7 +149,7 @@ export function maskTerms(db: DatabaseSync): MaskTerm[] {
     const name = decryptText(r.real_name_enc)
     if (name) {
       terms.push({ text: name, kind: '이름' })
-      if (name.length === 3) terms.push({ text: name.slice(1), kind: '이름' }) // 성을 뺀 이름으로 부르는 경우
+      if (name.length === 3 && !name.includes('*')) terms.push({ text: name.slice(1), kind: '이름' }) // 성을 뺀 이름으로 부르는 경우
     }
   }
   return terms

@@ -139,7 +139,9 @@ export interface Evidence {
   title: string
   body: string
   source: string | null
-  kind: 'record' | 'doc' | 'note'
+  kind: 'record' | 'doc' | 'note' | 'link'
+  /** 연결·판정처럼 기록 여러 건을 함께 보일 때 */
+  parts?: { title: string; body: string; source: string | null }[]
 }
 
 // ---------- 자료 폴더(M2) ----------
