@@ -19,6 +19,8 @@
 
 1. 연결도에서 연결선에 마우스를 올리면 그 연결만 진하게 보이고, 누르면 두 원문을 나란히 봅니다.
    ![연결선](screenshots/14-storymap-links.png) ![두 원문](screenshots/15-storymap-link-evidence.png)
+   카드를 누르면 그 기록과 바로 이어진 카드만 선명하게 남고 나머지는 흐려집니다. Esc 나 빈 곳을 누르면 풀립니다.
+   ![선택 고정](screenshots/15b-storymap-select.png)
 2. 역량 진단에서 한 항목의 수준을 바꾸면 까닭 입력 줄이 열립니다. 저장하면 교사 판정으로 남고 이력에서 되돌릴 수 있습니다.
    ![수준 고치기](screenshots/16-competency-edit.png) ![이력](screenshots/17-competency-history.png)
 

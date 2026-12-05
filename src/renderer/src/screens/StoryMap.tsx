@@ -1,6 +1,6 @@
 // 기록 연결도: 가로 학기 6칸 × 세로 영역 5줄. 나이스 기재란처럼 괘선 격자 위에 기록 조각을 놓고,
 // 연결은 조각 사이 직각 꺾은선으로 그린다. 기본은 규칙 분석(공통 낱말), AI 분석을 돌리면 바꿔 볼 수 있다.
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useApp } from '../store'
 import { ALL_TERMS, AREAS, AREA_LABEL, termLabel, type RecordRow } from '@shared/types'
 import { analyzeStory, type Link, type LinkKind } from '@core/storyline'
@@ -29,6 +29,24 @@ export function StoryMap(): React.JSX.Element | null {
   const useAi = source === 'ai' && aiUsable
   const links = useMemo(() => (useAi ? ai!.links : (rule?.links ?? [])).filter((l) => !hidden.has(l.kind)), [useAi, ai, rule, hidden])
   const touched = useMemo(() => new Set(links.flatMap((l) => [l.from, l.to])), [links])
+
+  // 선택 고정: 누른 카드와 바로 이어진 카드만 선명하게. 선택이 없을 때만 마우스 올리기로 미리 본다.
+  const [selected, setSelected] = useState<number | null>(null)
+  const active = selected ?? focus
+  const near = useMemo(
+    () => new Set(active == null ? [] : links.flatMap((l) => (l.from === active ? [l.to] : l.to === active ? [l.from] : []))),
+    [links, active]
+  )
+  const studentId = detail?.student.id
+  useEffect(() => setSelected(null), [studentId, asOf, source])
+  useEffect(() => {
+    if (selected == null) return
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key === 'Escape') setSelected(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [selected])
 
   // 조각 위치를 재서 꺾은선을 만든다(창 크기가 바뀌면 다시)
   useLayoutEffect(() => {
@@ -98,7 +116,21 @@ export function StoryMap(): React.JSX.Element | null {
     })
   }
   const kinds = Object.keys(KIND_CLS) as LinkKind[]
-  const lit = (l: Link): boolean => focus == null || l.from === focus || l.to === focus
+  const lit = (l: Link): boolean => active == null || l.from === active || l.to === active
+  const linkCls = (l: Link): string => (lit(l) ? (active != null ? ' lit' : '') : selected != null ? ' faint' : ' dim')
+  const pieceCls = (id: number): string => {
+    if (selected != null) return id === selected ? ' sel' : near.has(id) ? ' near' : ' faded'
+    return focus === id ? ' focus' : ''
+  }
+  const pick = (r: RecordRow): void => {
+    if (selected === r.id) {
+      setSelected(null)
+      return
+    }
+    setSelected(r.id)
+    showEvidence({ kind: 'record', title: recTitle(r), body: r.text, source: r.sourceRef })
+  }
+  const selRec = selected != null ? byId.get(selected) : undefined
 
   return (
     <section className="block storymap-wrap">
@@ -124,10 +156,41 @@ export function StoryMap(): React.JSX.Element | null {
         {useAi
           ? `AI 분석(${ai!.meta.model}, ${ai!.meta.at.slice(0, 10)}): 원문에 없는 인용 등으로 ${ai!.meta.dropped}개를 뺐습니다.`
           : '규칙 분석: 학기가 이어지는 기록 사이의 공통 낱말과 진로 낱말로 찾은 후보입니다. 선을 누르면 두 기록 원문을 나란히 봅니다.'}{' '}
-        조각에 마우스를 올리면 그 기록의 연결만 진하게 보입니다.
+        조각을 누르면 그 기록과 바로 이어진 조각만 선명하게 남고(Esc 로 풀기), 마우스만 올리면 연결선을 미리 봅니다.
       </p>
 
-      <div className="storymap" role="grid" aria-label="학기와 영역별 기록" ref={gridRef} onMouseLeave={() => setFocus(null)}>
+      <div className={'sm-selbar' + (selRec ? ' on' : '')} role="status">
+        {selRec ? (
+          <>
+            <span>
+              <b>{recTitle(selRec)}</b> 선택 ·{' '}
+              {near.size ? (
+                <>
+                  바로 이어진 기록 <span className="num">{near.size}</span>건
+                </>
+              ) : (
+                '이어진 기록이 없는 고립 기록입니다'
+              )}
+            </span>
+            <button className="link-btn" onClick={() => setSelected(null)}>
+              선택 풀기(Esc)
+            </button>
+          </>
+        ) : (
+          <span className="muted">카드를 누르면 그 기록과 바로 이어진 카드만 선명하게 보입니다.</span>
+        )}
+      </div>
+      <div
+        className={'storymap' + (selected != null ? ' has-sel' : '')}
+        role="grid"
+        aria-label="학기와 영역별 기록"
+        ref={gridRef}
+        onMouseLeave={() => setFocus(null)}
+        onClick={(e) => {
+          const t = e.target as Element
+          if (selected != null && !t.closest('.piece') && !t.closest('.lk-hit')) setSelected(null)
+        }}
+      >
         <div className="sm-corner" />
         {ALL_TERMS.map((t) => (
           <div key={t} role="columnheader" className={'sm-col-head' + (t > asOf ? ' future' : '')}>
@@ -146,11 +209,12 @@ export function StoryMap(): React.JSX.Element | null {
                     <button
                       key={r.id}
                       data-rid={r.id}
-                      className={'piece' + (touched.has(r.id) ? '' : ' iso') + (focus === r.id ? ' focus' : '')}
+                      className={'piece' + (touched.has(r.id) ? '' : ' iso') + pieceCls(r.id)}
                       onMouseEnter={() => setFocus(r.id)}
                       onFocus={() => setFocus(r.id)}
-                      onClick={() => showEvidence({ kind: 'record', title: recTitle(r), body: r.text, source: r.sourceRef })}
-                      aria-label={`${recTitle(r)}${touched.has(r.id) ? '' : ', 연결 없음'}`}
+                      onClick={() => pick(r)}
+                      aria-pressed={selected === r.id}
+                      aria-label={`${recTitle(r)}${touched.has(r.id) ? '' : ', 연결 없음'}${selected != null && selected !== r.id ? (near.has(r.id) ? ', 선택한 기록과 이어짐' : ', 흐리게') : ''}`}
                     >
                       {r.subject && <span className="piece-subject">{r.subject}</span>}
                       <span className="piece-text">{r.text}</span>
@@ -168,7 +232,7 @@ export function StoryMap(): React.JSX.Element | null {
             </marker>
           </defs>
           {segs.map((s, i) => (
-            <g key={i} className={'lk-g' + (lit(s.link) ? (focus != null ? ' lit' : '') : ' dim')}>
+            <g key={i} className={'lk-g' + linkCls(s.link)}>
               <path d={s.d} className="lk-hit" onClick={() => openLink(s.link)}>
                 <title>{`${KIND_LABEL[s.link.kind]}: ${s.link.evidence}`}</title>
               </path>

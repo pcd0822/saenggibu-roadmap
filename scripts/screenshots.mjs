@@ -99,6 +99,13 @@ try {
   await win.evaluate(() => document.querySelector('.sm-links .lk-hit')?.dispatchEvent(new MouseEvent('click', { bubbles: true })))
   await win.mouse.move(5, 5)
   await shot('15-storymap-link-evidence')
+  // 카드를 눌러 선택 고정: 고른 카드와 바로 이어진 카드만 선명하게
+  await win.click('.piece >> nth=3')
+  await win.waitForSelector('.storymap.has-sel')
+  await win.mouse.move(5, 5)
+  await shot('15b-storymap-select')
+  await win.keyboard.press('Escape')
+  await win.waitForSelector('.storymap.has-sel', { state: 'detached' })
 
   // 역량 진단: 수준을 고치면 까닭 입력 줄이 열린다
   await win.click('.tab >> nth=1')

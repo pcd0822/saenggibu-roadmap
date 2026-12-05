@@ -557,3 +557,14 @@ label.inline select { height: 30px; border: 1px solid var(--line-strong); border
 .btn.danger:not(:disabled):hover { background: var(--danger); color: #fff; }
 .warn-text { color: var(--warn); }
 .field.pin:placeholder-shown { letter-spacing: normal; }
+
+/* 기록 연결도 선택 고정: 고른 카드와 바로 이어진 카드만 선명하게 */
+.sm-selbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; margin: 0 0 8px; padding: 4px 10px; border-radius: var(--radius); font-size: var(--fs-sm); }
+.sm-selbar.on { background: var(--accent-wash); }
+.sm-selbar b { font-weight: 650; }
+.piece { transition: opacity 160ms var(--ease), filter 160ms var(--ease); }
+.storymap.has-sel .piece.faded { opacity: 0.28; filter: grayscale(1); }
+.storymap.has-sel .piece.faded:hover { opacity: 0.6; }
+.piece.sel { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.piece.near { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.lk-g.faint { opacity: 0.05; }
