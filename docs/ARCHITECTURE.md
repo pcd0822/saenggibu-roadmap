@@ -15,7 +15,7 @@ main (Electron 45, Node 24)        DB, 파일, 저장 창, PDF·PPTX, 키, 잠�
 | 경로 | 내용 |
 |---|---|
 | `src/core/` | 화면·DB 와 무관한 순수 함수. `summary`(성적·분량), `neis`(바이트), `storyline`(규칙 연결도), `competency`(3축 판정), `position`(전형별 위치), `inquiry`(탐구 아이디어), `careerWords`(진로 낱말 사전), `docModel`·`docHtml`(문서 한 모델 → HTML/PDF) |
-| `src/agent/` | `readers`(md·txt·csv·xlsx·docx·pdf·hwpx 읽기), `indexer`·`library`(자료 폴더 색인, FTS5 trigram 검색), `pseudonymize`(가명 처리), `tools`·`agent`(AI 도구 6종: search_docs, read_chunk, list_docs, get_student, query_cutoffs, calc_position), `providers/`(Claude·Gemini·Ollama), `analyzeAi`(AI 연결 분석과 인용 검증), `cutoffs`(입결 표 뽑기) |
+| `src/agent/` | `readers`(md·txt·csv·xlsx·docx·pdf·hwpx 읽기), `indexer`·`library`(자료 폴더 색인, FTS5 trigram 검색), `pseudonymize`(가명 처리), `tools`·`agent`(AI 도구 6종: search_docs, read_chunk, list_docs, get_student, query_cutoffs, calc_position), `providers/`(Claude·Gemini·Ollama), `analyzeAi`(AI 연결 분석과 인용 검증), `cutoffs`(입결 표 뽑기: 열 이름 사전·두 줄 머리글·연도별 열, 못 읽은 쪽 모으기), `cutoffsAi`(못 읽은 쪽 AI 정리와 원문 대조 검증) |
 | `src/main/` | `db`(스키마), `*Ipc`(통로), `secrets`(safeStorage 키·실명), `pptx`, `counsel`, `roadmap`, `backup`(암호 백업·PIN·소요 시간), `dataIpc`(복원·지우기) |
 | `src/renderer/src/` | `screens/`(진단·분석·상담·콘텐츠·자료 폴더·학생 편집), `components/`, `store.ts`, `styles/`(tokens.css 가 디자인 토큰) |
 | `src/shared/` | main·renderer 가 함께 쓰는 형(type)과 문서 문구 틀 |
@@ -31,7 +31,7 @@ main (Electron 45, Node 24)        DB, 파일, 저장 창, PDF·PPTX, 키, 잠�
 | students, terms, records, record_units, grades, courses | 학생 자료(가린 이름만). 기록은 학기·영역별, 연결도용 조각(record_units)으로 쪼갬 |
 | unit_links | 기록 조각 사이 연결(규칙·AI·교사, 교사 > AI > 규칙) |
 | competency_assessments | 세부 항목 판정 이력(교사 판정이 최우선, 되돌리기 가능) |
-| cutoffs | 자료에서 뽑은 입결. `verified=0` 은 위치 계산에 쓰지 않음 |
+| cutoffs | 자료에서 뽑은 입결. `verified=0` 은 위치 계산에 쓰지 않음. `method`(rule·ai)는 읽은 방법, `source_label` 은 컷으로 읽은 원문 열 이름. 다시 뽑기는 규칙 미확인 줄만 바꾸고 AI 줄·확인한 줄은 둔다 |
 | roadmap_items, counseling_logs, deliverables | 학기별 로드맵, 상담 일지, 만든 파일 목록 |
 | docs, chunks(+FTS5) | 자료 폴더 색인(원본은 읽기만) |
 | settings, meta, process_timings | 설정, 잠금 PIN 해시, 단계별 소요 시간 |

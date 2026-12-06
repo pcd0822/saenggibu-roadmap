@@ -496,7 +496,15 @@ label.inline select { height: 30px; border: 1px solid var(--line-strong); border
 .edit-table.cutoffs { table-layout: auto; }
 .edit-table.cutoffs td:nth-child(3), .edit-table.cutoffs td:nth-child(4) { min-width: 90px; }
 .edit-table.cutoffs td:nth-child(5) { min-width: 120px; }
-.edit-table.cutoffs td:nth-child(8), .edit-table.cutoffs td:nth-child(9) { width: 1%; white-space: nowrap; }
+.edit-table.cutoffs td:nth-child(8), .edit-table.cutoffs td:nth-child(9), .edit-table.cutoffs td:nth-child(10) { width: 1%; white-space: nowrap; }
+/* 입결: 규칙으로 못 읽은 자료 묶음(인라인 배너)과 AI 정리 표시 */
+.cut-skip { margin: 8px 0; padding: 10px 14px; border-left: 3px solid var(--warn); background: var(--surface); font-size: var(--fs-sm); }
+.cut-skip-head { display: flex; align-items: center; gap: 10px; }
+.cut-skip-list { margin: 6px 0; padding-left: 18px; max-height: 160px; overflow: auto; }
+.cut-skip-list li { margin: 2px 0; }
+.cut-skip-file { font-weight: 600; margin-right: 8px; }
+.cut-skip .small-note { margin: 4px 0 0; }
+.chip.cut-ai { font-size: var(--fs-xs); padding: 0 6px; cursor: help; }
 .edit-table.cutoffs td.num input { width: 56px; }
 .edit-table.cutoffs td.num { width: 64px; }
 .positions td, .positions th { padding-left: 8px; padding-right: 8px; }

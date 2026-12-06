@@ -182,6 +182,8 @@ export function queryCutoffs(
     cut50: (r.cut50 as number | null) ?? null,
     cut70: (r.cut70 as number | null) ?? null,
     verified: !!r.verified,
+    method: r.method === 'ai' ? 'ai' : 'rule',
+    sourceLabel: (r.source_label as string | null) ?? null,
     source: r.rel_path ? `${r.rel_path}${r.source_page ? ' ' + String(r.source_page) : ''}` : null
   }))
 }

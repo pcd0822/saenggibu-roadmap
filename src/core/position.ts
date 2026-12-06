@@ -19,6 +19,8 @@ export interface CutoffRow {
   cut70: number | null
   verified: boolean
   source: string | null // "자료파일명 12쪽"
+  method?: 'rule' | 'ai' // 읽은 방법(규칙·AI 정리)
+  sourceLabel?: string | null // 컷으로 읽은 원문 열 이름
 }
 
 export interface Position {

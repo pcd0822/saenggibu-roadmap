@@ -1,21 +1,30 @@
 // 입결 확인: 자료 폴더의 '입결' 자료에서 뽑은 줄을 교사가 원문과 대조해 확인한다.
 // 확인하지 않은 줄은 전형별 위치 계산에서 '미확인'으로만 나온다.
+// 규칙으로 못 읽은 쪽은 '건너뛴 자료'로 보이고, AI 가 켜져 있으면 교사가 눌러 AI 로 정리한다(보내기 전 미리 보기).
 import { useEffect, useMemo, useState } from 'react'
 import type { CutoffRow } from '@core/position'
 import { useApp } from '../store'
 
+type Skipped = Awaited<ReturnType<typeof window.api.skippedCutoffs>>
+type Preview = Awaited<ReturnType<typeof window.api.previewCutoffAi>>
+
 export function CutoffReview(): React.JSX.Element {
-  const { settings, notify, showEvidence } = useApp()
+  const { settings, notify, showEvidence, openSettings } = useApp()
   const [rows, setRows] = useState<CutoffRow[]>([])
   const [notes, setNotes] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
-  const [only, setOnly] = useState<'all' | 'todo'>('todo')
+  const [only, setOnly] = useState<'all' | 'todo' | 'ai'>('todo')
+  const [skipped, setSkipped] = useState<Skipped>([])
+  const [preview, setPreview] = useState<Preview>(null)
+  const [aiBusy, setAiBusy] = useState(false)
+  const [aiMsg, setAiMsg] = useState<string | null>(null)
   const [sel, setSel] = useState<Set<number>>(new Set())
   const [q, setQ] = useState('')
 
   const load = async (): Promise<void> => setRows(await window.api.listCutoffs({}))
   useEffect(() => {
     void load()
+    void window.api.skippedCutoffs().then(setSkipped)
   }, [])
 
   const refresh = async (): Promise<void> => {
@@ -23,6 +32,8 @@ export function CutoffReview(): React.JSX.Element {
     try {
       const r = await window.api.refreshCutoffs()
       setNotes(r.notes)
+      setSkipped(r.skipped)
+      setAiMsg(null)
       notify(`입결 ${r.added}줄을 새로 뽑았습니다(확인한 ${r.kept}줄은 그대로).`)
       await load()
     } finally {
@@ -30,11 +41,40 @@ export function CutoffReview(): React.JSX.Element {
     }
   }
 
+  const runAi = async (): Promise<void> => {
+    setAiBusy(true)
+    setAiMsg(null)
+    try {
+      const r = await window.api.runCutoffAi()
+      setPreview(null)
+      if (!r.ok) setAiMsg(r.error ?? '정리하지 못했습니다.')
+      else {
+        notify(`AI 가 ${r.added}줄을 정리했습니다${r.dropped ? `(${r.dropped}줄은 원문과 달라 버림)` : ''}.`)
+        const more = [r.failed.length ? `정리하지 못한 쪽: ${r.failed.join(' / ')}` : '', r.left ? `남은 ${r.left}쪽은 한 번 더 누르면 이어서 정리합니다.` : ''].filter(Boolean).join(' ')
+        setAiMsg(more || null)
+        if (r.added) setOnly('ai')
+      }
+      setSkipped(await window.api.skippedCutoffs())
+      await load()
+    } finally {
+      setAiBusy(false)
+    }
+  }
+  const startAi = async (): Promise<void> => {
+    if (settings?.showSendPreview) {
+      const p = await window.api.previewCutoffAi()
+      if (!p) return notify('정리할 쪽을 다시 읽지 못했습니다. 입결 자료에서 뽑기를 다시 누르세요.')
+      setPreview(p)
+    } else await runAi()
+  }
+  const aiOff = !settings || settings.aiProvider === 'none'
+
   const shown = useMemo(() => {
     const f = q.trim()
-    return rows.filter((r) => (only === 'all' || !r.verified) && (!f || r.university.includes(f) || r.department.includes(f) || r.track.includes(f)))
+    return rows.filter((r) => (only === 'all' || (only === 'ai' ? r.method === 'ai' : !r.verified)) && (!f || r.university.includes(f) || r.department.includes(f) || r.track.includes(f)))
   }, [rows, only, q])
   const todo = rows.filter((r) => !r.verified).length
+  const aiCount = rows.filter((r) => r.method === 'ai').length
 
   const patch = async (r: CutoffRow, p: Partial<CutoffRow>): Promise<void> => {
     try {
@@ -72,6 +112,69 @@ export function CutoffReview(): React.JSX.Element {
           ))}
         </ul>
       )}
+      {skipped.length > 0 && (
+        <div className="cut-skip">
+          <div className="cut-skip-head">
+            <strong>규칙으로 읽지 못한 자료 {skipped.length}쪽</strong>
+            <span className="spacer" />
+            {aiOff ? (
+              <>
+                <span className="muted small-note">설정에서 AI 를 켜면 정리할 수 있습니다.</span>
+                <button className="btn ghost" onClick={() => openSettings(true)}>
+                  AI 설정
+                </button>
+              </>
+            ) : aiBusy ? (
+              <button className="btn" onClick={() => void window.api.cancelCutoffAi()}>
+                멈추기
+              </button>
+            ) : (
+              <button className="btn" disabled={!!preview} onClick={() => void startAi()}>
+                AI로 정리 ({Math.min(skipped.length, 12)}쪽)
+              </button>
+            )}
+          </div>
+          <ul className="cut-skip-list">
+            {skipped.map((s) => (
+              <li key={`${s.docId}-${s.page}`}>
+                <span className="cut-skip-file">
+                  {s.file.split('/').pop()}
+                  {s.page ? ` ${s.page}` : ''}
+                </span>
+                <span className="muted">{s.reason}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="muted small-note">AI 가 정리한 줄은 숫자와 이름이 원문에 있는지 앱이 다시 대조하고, '평균·최저' 열을 컷으로 맞춘 줄은 버립니다. 모두 확인 전 상태로 들어갑니다.</p>
+        </div>
+      )}
+      {aiMsg && <p className="error-line">{aiMsg}</p>}
+      {preview && (
+        <div className="send-preview">
+          <h4>
+            보낼 내용 미리 보기 ({preview.provider}, {preview.model}) · {preview.parts}쪽{preview.total > preview.parts ? ` (전체 ${preview.total}쪽 중)` : ''}
+          </h4>
+          <p className="muted small-note">
+            쪽마다 따로 보냅니다. 가린 개인정보: {preview.replaced.length ? preview.replaced.map((r) => `${r.token}(${r.kind})`).join(', ') : '없음'}
+          </p>
+          <pre className="outgoing">{preview.user}</pre>
+          <div className="row">
+            <span className="spacer" />
+            <button className="btn ghost" onClick={() => setPreview(null)} disabled={aiBusy}>
+              취소
+            </button>
+            {aiBusy ? (
+              <button className="btn" onClick={() => void window.api.cancelCutoffAi()}>
+                멈추기
+              </button>
+            ) : (
+              <button className="btn primary" onClick={() => void runAi()}>
+                보내기
+              </button>
+            )}
+          </div>
+        </div>
+      )}
       <div className="row toolbar">
         <div className="seg" role="radiogroup" aria-label="보기">
           <button role="radio" aria-checked={only === 'todo'} className={only === 'todo' ? 'on' : ''} onClick={() => setOnly('todo')}>
@@ -79,6 +182,9 @@ export function CutoffReview(): React.JSX.Element {
           </button>
           <button role="radio" aria-checked={only === 'all'} className={only === 'all' ? 'on' : ''} onClick={() => setOnly('all')}>
             모두 {rows.length}
+          </button>
+          <button role="radio" aria-checked={only === 'ai'} className={only === 'ai' ? 'on' : ''} onClick={() => setOnly('ai')}>
+            AI가 정리한 줄 {aiCount}
           </button>
         </div>
         <input className="field" placeholder="대학·학과·전형 거르기" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -114,6 +220,7 @@ export function CutoffReview(): React.JSX.Element {
               <th>전형</th>
               <th className="num">50% 컷</th>
               <th className="num">70% 컷</th>
+              <th>읽은 방법</th>
               <th>원문</th>
               <th>상태</th>
             </tr>
@@ -140,6 +247,9 @@ export function CutoffReview(): React.JSX.Element {
                 <td className="num">
                   <input type="number" step={0.01} min={1} max={9} defaultValue={r.cut70 ?? ''} onBlur={(e) => num(e.target.value) !== r.cut70 && void patch(r, { cut70: num(e.target.value) })} aria-label="70% 컷" />
                 </td>
+                <td title={r.sourceLabel ? `컷으로 읽은 원문 열: ${r.sourceLabel}` : undefined}>
+                  {r.method === 'ai' ? <span className="chip cut-ai">AI</span> : <span className="muted">규칙</span>}
+                </td>
                 <td>
                   <button className="link-btn small" onClick={() => void openSource(r)} title={r.source ?? ''}>
                     {r.source ? '보기' : '없음'}
@@ -154,8 +264,8 @@ export function CutoffReview(): React.JSX.Element {
             ))}
             {!shown.length && (
               <tr>
-                <td colSpan={9} className="muted empty-cell">
-                  {rows.length ? '모두 확인했습니다.' : "아직 뽑은 입결이 없습니다. '입결 자료에서 뽑기'를 누르세요."}
+                <td colSpan={10} className="muted empty-cell">
+                  {rows.length ? (only === 'ai' ? 'AI 가 정리한 줄이 없습니다.' : '모두 확인했습니다.') : "아직 뽑은 입결이 없습니다. '입결 자료에서 뽑기'를 누르세요."}
                 </td>
               </tr>
             )}

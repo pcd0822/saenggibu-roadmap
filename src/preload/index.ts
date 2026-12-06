@@ -7,6 +7,7 @@ import type { AssessRow, AiStoryMeta } from '../main/assess'
 import type { Link } from '../core/storyline'
 import type { Level } from '../core/competency'
 import type { CutoffRow } from '../core/position'
+import type { SkippedPart } from '../agent/cutoffs'
 import type { RoadmapItem } from '../main/roadmap'
 import type { CounselLog } from '../main/counsel'
 import type { ExportReq } from '../main/exportIpc'
@@ -64,7 +65,11 @@ const api = {
   cancelAnalysis: (): Promise<void> => ipcRenderer.invoke('analysis:cancel'),
 
   // 설계·로드맵
-  refreshCutoffs: (): Promise<{ added: number; kept: number; notes: string[] }> => ipcRenderer.invoke('cutoffs:refresh'),
+  refreshCutoffs: (): Promise<{ added: number; kept: number; notes: string[]; skipped: SkippedPart[] }> => ipcRenderer.invoke('cutoffs:refresh'),
+  skippedCutoffs: (): Promise<SkippedPart[]> => ipcRenderer.invoke('cutoffs:skipped'),
+  previewCutoffAi: (): Promise<{ provider: string; model: string; parts: number; total: number; system: string; user: string; replaced: { token: string; kind: string }[] } | null> => ipcRenderer.invoke('cutoffs:previewAi'),
+  runCutoffAi: (): Promise<{ ok: boolean; error?: string; added: number; dropped: number; parts: number; failed: string[]; left: number }> => ipcRenderer.invoke('cutoffs:runAi'),
+  cancelCutoffAi: (): Promise<void> => ipcRenderer.invoke('cutoffs:cancelAi'),
   listCutoffs: (f: { university?: string; department?: string; verifiedOnly?: boolean }): Promise<CutoffRow[]> => ipcRenderer.invoke('cutoffs:list', f),
   updateCutoff: (id: number, patch: Partial<Omit<CutoffRow, 'id' | 'source'>>): Promise<void> => ipcRenderer.invoke('cutoffs:update', id, patch),
   verifyCutoffs: (ids: number[], v: boolean): Promise<void> => ipcRenderer.invoke('cutoffs:verifyMany', ids, v),

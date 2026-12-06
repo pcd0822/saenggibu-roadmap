@@ -2,16 +2,49 @@
 import { ipcMain } from 'electron'
 import type { DatabaseSync } from 'node:sqlite'
 import { getSettings } from './db'
-import { refreshCutoffs, updateCutoff } from '../agent/cutoffs'
+import { getSkipped, refreshCutoffs, updateCutoff } from '../agent/cutoffs'
+import { loadParts, organizeCutoffs, previewCutoffAi } from '../agent/cutoffsAi'
+import { maskTerms, providerFor } from './agentIpc'
 import { queryCutoffs, searchDocs } from '../agent/library'
 import { addRoadmap, deleteRoadmap, listRoadmap, updateRoadmap, type RoadmapItem } from './roadmap'
+
+let organizing: AbortController | null = null
 
 export function registerPlanIpc(db: DatabaseSync): void {
   ipcMain.handle('cutoffs:refresh', async () => {
     const root = getSettings(db).referenceFolder
-    if (!root) return { added: 0, kept: 0, notes: ['자료 폴더를 먼저 고르세요.'] }
+    if (!root) return { added: 0, kept: 0, notes: ['자료 폴더를 먼저 고르세요.'], skipped: [] }
     return refreshCutoffs(db, root)
   })
+  // 건너뛴 쪽(앱을 켜 둔 동안 마지막으로 뽑은 결과)
+  ipcMain.handle('cutoffs:skipped', () => getSkipped())
+  // AI 정리: 보낼 글 미리 보기 → 실행(쪽마다 검증 뒤 '확인 전'으로 저장)
+  ipcMain.handle('cutoffs:previewAi', async () => {
+    const root = getSettings(db).referenceFolder
+    if (!root) return null
+    const parts = await loadParts(db, root, getSkipped())
+    if (!parts.length) return null
+    const { model } = providerFor(db)
+    return { provider: getSettings(db).aiProvider, model, parts: parts.length, total: getSkipped().length, ...previewCutoffAi(parts, maskTerms(db)) }
+  })
+  ipcMain.handle('cutoffs:runAi', async () => {
+    const root = getSettings(db).referenceFolder
+    const empty = { added: 0, dropped: 0, parts: 0, failed: [], left: 0 }
+    if (!root) return { ok: false, error: '자료 폴더를 먼저 고르세요.', ...empty }
+    const { provider, model, error } = providerFor(db)
+    if (!provider) return { ok: false, error, ...empty }
+    const skipped = getSkipped()
+    const parts = await loadParts(db, root, skipped)
+    if (!parts.length) return { ok: false, error: '정리할 쪽이 없습니다. 먼저 입결 자료에서 뽑기를 누르세요.', ...empty }
+    organizing?.abort()
+    organizing = new AbortController()
+    try {
+      return await organizeCutoffs(db, parts, skipped.length, maskTerms(db), provider, model, organizing.signal)
+    } finally {
+      organizing = null
+    }
+  })
+  ipcMain.handle('cutoffs:cancelAi', () => organizing?.abort())
   ipcMain.handle('cutoffs:list', (_e, f: { university?: string; department?: string; verifiedOnly?: boolean }) => queryCutoffs(db, { ...f, limit: 200 }))
   ipcMain.handle('cutoffs:update', (_e, id: number, patch: Parameters<typeof updateCutoff>[2]) => updateCutoff(db, id, patch))
   ipcMain.handle('cutoffs:verifyMany', (_e, ids: number[], v: boolean) => {

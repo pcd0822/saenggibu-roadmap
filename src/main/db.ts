@@ -17,7 +17,7 @@ import type {
 } from '@shared/types'
 import { DEFAULT_SETTINGS } from '@shared/types'
 
-export const SCHEMA_VERSION = 2
+export const SCHEMA_VERSION = 3
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -107,7 +107,9 @@ CREATE TABLE IF NOT EXISTS cutoffs (
   year INTEGER NOT NULL, university TEXT NOT NULL, department TEXT NOT NULL, track TEXT NOT NULL,
   quota INTEGER, cut50 REAL, cut70 REAL,
   doc_id INTEGER REFERENCES docs(id), source_page TEXT,
-  verified INTEGER NOT NULL DEFAULT 0     -- 교사 확인 전에는 비교에 쓰지 않거나 '미확인'으로 표시
+  verified INTEGER NOT NULL DEFAULT 0,    -- 교사 확인 전에는 비교에 쓰지 않거나 '미확인'으로 표시
+  method TEXT NOT NULL DEFAULT 'rule',    -- 읽은 방법: rule(규칙) · ai(AI 정리)
+  source_label TEXT                       -- 컷으로 읽은 원문 열 이름
 );
 
 CREATE TABLE IF NOT EXISTS roadmap_items (
@@ -176,6 +178,9 @@ function migrate(db: DatabaseSync): void {
   const docs = cols('docs')
   if (!docs.includes('pages')) db.exec('ALTER TABLE docs ADD COLUMN pages INTEGER')
   if (!docs.includes('error')) db.exec('ALTER TABLE docs ADD COLUMN error TEXT')
+  const cut = cols('cutoffs')
+  if (!cut.includes('method')) db.exec("ALTER TABLE cutoffs ADD COLUMN method TEXT NOT NULL DEFAULT 'rule'")
+  if (!cut.includes('source_label')) db.exec('ALTER TABLE cutoffs ADD COLUMN source_label TEXT')
   db.prepare("INSERT INTO meta(key, value) VALUES ('schema_version', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(String(SCHEMA_VERSION))
 }
 
