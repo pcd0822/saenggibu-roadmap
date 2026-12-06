@@ -11,6 +11,7 @@ import type { SkippedPart } from '../agent/cutoffs'
 import type { RoadmapItem } from '../main/roadmap'
 import type { CounselLog } from '../main/counsel'
 import type { ExportReq } from '../main/exportIpc'
+import type { UpdateInfo, UpdateProgress } from '../core/update'
 import type { AgentAnswer, DocRow, IndexProgress, SearchHit, SendPreview, Settings, StudentDetail, StudentSummary } from '@shared/types'
 
 const api = {
@@ -97,7 +98,23 @@ const api = {
   pendingResult: (): Promise<'wiped' | 'restored' | null> => ipcRenderer.invoke('data:pending'),
   hasPin: (): Promise<boolean> => ipcRenderer.invoke('lock:hasPin'),
   setPin: (pin: string | null): Promise<void> => ipcRenderer.invoke('lock:setPin', pin),
-  verifyPin: (pin: string): Promise<boolean> => ipcRenderer.invoke('lock:verify', pin)
+  verifyPin: (pin: string): Promise<boolean> => ipcRenderer.invoke('lock:verify', pin),
+
+  // 새 버전 알림
+  checkUpdate: (): Promise<UpdateInfo | null> => ipcRenderer.invoke('update:check'),
+  installUpdate: (): Promise<{ ok: boolean; message?: string }> => ipcRenderer.invoke('update:install'),
+  cancelUpdate: (): Promise<void> => ipcRenderer.invoke('update:cancel'),
+  openUpdateNotes: (): Promise<void> => ipcRenderer.invoke('update:openNotes'),
+  onUpdateAvailable: (cb: (u: UpdateInfo) => void): (() => void) => {
+    const h = (_e: unknown, u: UpdateInfo): void => cb(u)
+    ipcRenderer.on('update:available', h)
+    return () => ipcRenderer.removeListener('update:available', h)
+  },
+  onUpdateProgress: (cb: (p: UpdateProgress) => void): (() => void) => {
+    const h = (_e: unknown, p: UpdateProgress): void => cb(p)
+    ipcRenderer.on('update:progress', h)
+    return () => ipcRenderer.removeListener('update:progress', h)
+  }
 }
 
 export type Api = typeof api

@@ -31,8 +31,19 @@ export function inferMeta(relPath: string): InferredMeta {
   if (!kind) kind = KIND_RULES.find(([re]) => re.test(relPath))?.[1]
   const years = [...relPath.matchAll(/(?<!\d)(20[1-3]\d)(?!\d)/g)].map((m) => Number(m[1]))
   const year = years.length ? Math.max(...years) : null
-  const uni = relPath.match(/([가-힣]{2,10}(?:대학교|교육대|과학기술원|과기원))/)?.[1] ?? null
+  // "2025학년도가나대학교"처럼 붙어 쓴 '학년도'를 대학 이름에 넣지 않게 먼저 떼어 낸다
+  const plain = relPath.replace(/\d{4}\s*학년도/g, ' ')
+  const name = parts[parts.length - 1].replace(/\d{4}\s*학년도/g, ' ')
+  const uni = plain.match(/([가-힣]{2,10}(?:대학교|교육대|과학기술원|과기원))/)?.[1] ?? universityFromName(name) ?? null
   return { kind: kind ?? '기타', year, university: uni, docType: extname(relPath).slice(1).toLowerCase() }
+}
+
+/** 파일 이름의 줄임말 대학명을 풀어 쓴다: 가나대 → 가나대학교, 다라교대 → 다라교육대학교, 마바대(제2캠퍼스) → 마바대학교.
+ *  '대' 바로 뒤가 끝·공백·괄호·밑줄·숫자일 때만 본다(대장·대조·대비 같은 낱말을 대학으로 잡지 않게). */
+export function universityFromName(name: string): string | null {
+  const m = name.match(/(?<![가-힣])([가-힣]{2,10}?)(교대|여대|대)(?=$|[\s(_\-.·,)\d[])/)
+  if (!m) return null
+  return m[2] === '교대' ? m[1] + '교육대학교' : m[2] === '여대' ? m[1] + '여자대학교' : m[1] + '대학교'
 }
 
 export const sepRe = sep === '\\' ? /\\/g : /\//g

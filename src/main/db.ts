@@ -149,6 +149,9 @@ CREATE TABLE IF NOT EXISTS chunks (
   doc_id INTEGER NOT NULL REFERENCES docs(id) ON DELETE CASCADE,
   page TEXT, ord INTEGER NOT NULL, body TEXT NOT NULL
 );
+-- 자료별 조각 수·지우기가 조각 전체를 훑지 않게(자료 593개·조각 5.5만 개에서 목록 21.7초 → 1ms, 2026-12-06)
+CREATE INDEX IF NOT EXISTS chunks_doc ON chunks(doc_id);
+CREATE INDEX IF NOT EXISTS cutoffs_doc ON cutoffs(doc_id);
 CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(body, content='chunks', content_rowid='id', tokenize='trigram');
 
 CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);

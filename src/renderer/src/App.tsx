@@ -5,6 +5,7 @@ import { TopBar } from './components/TopBar'
 import { EvidencePanel } from './components/EvidencePanel'
 import { SettingsDialog } from './components/SettingsDialog'
 import { ScreenLock } from './components/ScreenLock'
+import { UpdateToast } from './components/UpdateToast'
 import { Diagnose } from './screens/Diagnose'
 import { Analyze } from './screens/Analyze'
 import { Counsel } from './screens/Counsel'
@@ -83,6 +84,7 @@ export function App(): React.JSX.Element {
       </div>
       {panelOpen && view !== 'editor' && <EvidencePanel />}
       {settingsOpen && <SettingsDialog />}
+      <UpdateToast />
       <ScreenLock />
       <div className="toast-zone" role="status">
         {toast && (

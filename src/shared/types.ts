@@ -113,6 +113,7 @@ export interface Settings {
   ollamaUrl: string
   maskWords: string[] // 가명 처리에 더할 낱말(학교명·교사명 등). 로컬에만 저장
   docTemplates: Partial<DocTemplates> | null // 가이드북·학습지·상담 카드 문구(비우면 기본값)
+  checkUpdates: boolean // 켤 때 깃허브에서 새 버전 번호만 확인
 }
 
 export type AiProvider = 'none' | 'claude' | 'gemini' | 'ollama'
@@ -134,7 +135,8 @@ export const DEFAULT_SETTINGS: Settings = {
   aiModel: '',
   ollamaUrl: 'http://127.0.0.1:11434', // 포트 번호 — check-data: 허용
   maskWords: [],
-  docTemplates: null
+  docTemplates: null,
+  checkUpdates: true
 }
 
 /** 근거 보기 패널에 띄울 항목 */

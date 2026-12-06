@@ -117,6 +117,10 @@ export function SettingsDialog(): React.JSX.Element | null {
           />
           AI 호출 전 외부 전송 내용 미리보기
         </label>
+        <label className="check">
+          <input type="checkbox" checked={settings.checkUpdates} onChange={(e) => void updateSettings({ checkUpdates: e.target.checked })} />
+          켤 때 새 버전 확인 (깃허브에서 버전 번호만 받아 옵니다)
+        </label>
       </section>
 
       <section className="setting">

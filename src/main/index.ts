@@ -16,6 +16,7 @@ import { registerPlanIpc } from './planIpc'
 import { registerExportIpc } from './exportIpc'
 import { applyPending, registerDataIpc } from './dataIpc'
 import { initSecrets } from './secrets'
+import { registerUpdater } from './updater'
 
 // 시험·화면 캡처는 SGB_DATA_DIR 로 앱 데이터 폴더를 따로 둔다(사용자 데이터와 섞지 않음).
 if (process.env.SGB_DATA_DIR) app.setPath('userData', process.env.SGB_DATA_DIR)
@@ -99,6 +100,7 @@ app.whenReady().then(() => {
   registerExportIpc(db, () => mainWin)
   registerDataIpc(db, () => mainWin)
   ipcMain.handle('data:pending', () => pending)
+  registerUpdater(db, () => mainWin)
   createWindow()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

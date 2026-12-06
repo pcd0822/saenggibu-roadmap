@@ -15,8 +15,8 @@ main (Electron 45, Node 24)        DB, 파일, 저장 창, PDF·PPTX, 키, 잠�
 | 경로 | 내용 |
 |---|---|
 | `src/core/` | 화면·DB 와 무관한 순수 함수. `summary`(성적·분량), `neis`(바이트), `storyline`(규칙 연결도), `competency`(3축 판정), `position`(전형별 위치), `inquiry`(탐구 아이디어), `careerWords`(진로 낱말 사전), `docModel`·`docHtml`(문서 한 모델 → HTML/PDF) |
-| `src/agent/` | `readers`(md·txt·csv·xlsx·docx·pdf·hwpx 읽기), `indexer`·`library`(자료 폴더 색인, FTS5 trigram 검색), `pseudonymize`(가명 처리), `tools`·`agent`(AI 도구 6종: search_docs, read_chunk, list_docs, get_student, query_cutoffs, calc_position), `providers/`(Claude·Gemini·Ollama), `analyzeAi`(AI 연결 분석과 인용 검증), `cutoffs`(입결 표 뽑기: 열 이름 사전·두 줄 머리글·연도별 열, 못 읽은 쪽 모으기), `cutoffsAi`(못 읽은 쪽 AI 정리와 원문 대조 검증) |
-| `src/main/` | `db`(스키마), `*Ipc`(통로), `secrets`(safeStorage 키·실명), `pptx`, `counsel`, `roadmap`, `backup`(암호 백업·PIN·소요 시간), `dataIpc`(복원·지우기) |
+| `src/agent/` | `readers`(md·txt·csv·xlsx·docx·pdf·hwpx 읽기), `indexer`·`library`(자료 폴더 색인, FTS5 trigram 검색), `pseudonymize`(가명 처리), `tools`·`agent`(AI 도구 6종: search_docs, read_chunk, list_docs, get_student, query_cutoffs, calc_position), `providers/`(Claude·Gemini·Ollama), `analyzeAi`(AI 연결 분석과 인용 검증), `tables`(입결용 칸 격자 읽기: 엑셀 병합 칸 펼침, PDF 글자 위치로 줄·열 복원), `cutoffs`(격자에서 입결 뽑기: 머리글 위→아래 잇기, 병합 위 칸 전형, 안내 글 속 컷, 열 이름 사전, 못 읽은 쪽 모으기), `cutoffsAi`(못 읽은 쪽 AI 정리와 원문 대조 검증) |
+| `src/main/` | `db`(스키마), `*Ipc`(통로), `secrets`(safeStorage 키·실명), `pptx`, `counsel`, `roadmap`, `backup`(암호 백업·PIN·소요 시간), `dataIpc`(복원·지우기), `updater`(새 버전 알림: 깃허브 최신 릴리스 확인, 설치 파일 받기·크기·sha256 대조, 설치 프로그램 실행) |
 | `src/renderer/src/` | `screens/`(진단·분석·상담·콘텐츠·자료 폴더·학생 편집), `components/`, `store.ts`, `styles/`(tokens.css 가 디자인 토큰) |
 | `src/shared/` | main·renderer 가 함께 쓰는 형(type)과 문서 문구 틀 |
 | `sample-data/` | 가상 학생 8명, 가상 자료 폴더(지어낸 입결·요강), 가상 PDF 만드는 스크립트 |

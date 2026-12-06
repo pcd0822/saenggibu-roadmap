@@ -7,7 +7,7 @@ import { z } from 'zod'
 import { Pseudonymizer, type MaskTerm } from './pseudonymize'
 import type { Provider, ToolSpec } from './providers/types'
 import { ProviderError } from './providers/types'
-import { readDocument } from './readers'
+import { blocksToText, readLayout } from './tables'
 import { cutKind, forgetSkipped, type SkippedPart } from './cutoffs'
 
 /** 한 번에 보내는 쪽 글 길이와 쪽 수 상한 */
@@ -136,7 +136,8 @@ export async function loadParts(db: DatabaseSync, root: string, skipped: Skipped
     if (!d) continue
     let pages = cache.get(s.file)
     if (!pages) {
-      pages = await readDocument(join(root, s.file))
+      // 칸을 다시 세운 표(병합 머리글 펼침)를 보낸다 — 글자만 이은 원문보다 AI 가 열을 훨씬 정확히 짝짓는다
+      pages = (await readLayout(join(root, s.file))).map((p) => ({ page: p.page, text: blocksToText(p.blocks) }))
       cache.set(s.file, pages)
     }
     const pg = pages.find((x) => x.page === s.page)

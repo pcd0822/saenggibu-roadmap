@@ -576,3 +576,16 @@ label.inline select { height: 30px; border: 1px solid var(--line-strong); border
 .piece.sel { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .piece.near { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .lk-g.faint { opacity: 0.05; }
+
+/* ---------- 새 버전 알림(오른쪽 아래, 교사가 닫을 때까지 머문다) ---------- */
+.upd-toast { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 320px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line-strong); border-left: 3px solid var(--accent); border-radius: var(--radius); box-shadow: 0 6px 24px rgba(36, 39, 43, 0.12); display: flex; flex-direction: column; gap: 8px; animation: upd-in 240ms var(--ease); }
+.upd-head { display: flex; align-items: baseline; gap: 8px; }
+.upd-head strong { font-size: var(--fs-md); }
+.upd-head .muted { font-size: var(--fs-xs); color: var(--ink-3); }
+.upd-close { margin-left: auto; width: 26px; height: 26px; font-size: 18px; line-height: 1; }
+.upd-msg { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.5; }
+.upd-acts { display: flex; gap: 6px; }
+.upd-bar { height: 6px; background: var(--sunk); border-radius: 3px; overflow: hidden; }
+.upd-bar span { display: block; height: 100%; background: var(--accent); transition: width 150ms linear; }
+@keyframes upd-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .upd-toast { animation: none; } .upd-bar span { transition: none; } }
