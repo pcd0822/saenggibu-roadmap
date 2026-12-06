@@ -500,8 +500,6 @@ label.inline select { height: 30px; border: 1px solid var(--line-strong); border
 /* 입결: 규칙으로 못 읽은 자료 묶음(인라인 배너)과 AI 정리 표시 */
 .cut-skip { margin: 8px 0; padding: 10px 14px; border-left: 3px solid var(--warn); background: var(--surface); font-size: var(--fs-sm); }
 .cut-skip-head { display: flex; align-items: center; gap: 10px; }
-.cut-skip-list { margin: 6px 0; padding-left: 18px; max-height: 160px; overflow: auto; }
-.cut-skip-list li { margin: 2px 0; }
 .cut-skip-file { font-weight: 600; margin-right: 8px; }
 .cut-skip .small-note { margin: 4px 0 0; }
 .chip.cut-ai { font-size: var(--fs-xs); padding: 0 6px; cursor: help; }
@@ -589,3 +587,20 @@ label.inline select { height: 30px; border: 1px solid var(--line-strong); border
 .upd-bar span { display: block; height: 100%; background: var(--accent); transition: width 150ms linear; }
 @keyframes upd-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .upd-toast { animation: none; } .upd-bar span { transition: none; } }
+
+/* ---------- 입결 확인 접기·표 스크롤 ---------- */
+.cut-toggle { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 2px 4px 2px 0; margin: 0; color: inherit; font: inherit; cursor: pointer; border-radius: var(--radius); }
+.cut-toggle:disabled { cursor: default; }
+.cut-toggle:hover:not(:disabled) .block-title { text-decoration: underline; text-underline-offset: 3px; }
+.cut-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cut-caret { display: inline-block; font-size: var(--fs-sm); color: var(--ink-2); transition: transform 150ms var(--ease); }
+.cut-toggle[aria-expanded='true'] .cut-caret { transform: rotate(90deg); }
+.cut-body { animation: cut-open 150ms var(--ease); }
+@keyframes cut-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.cut-notes { max-height: 120px; overflow: auto; }
+.cut-skip-table { margin: 6px 0; max-height: 220px; overflow: auto; border: 1px solid var(--line); }
+.cut-skip-table td:last-child { width: auto; padding: 6px 8px; }
+.cut-skip-table td.cut-skip-file { width: 40%; max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cut-skip-table td.nowrap { white-space: nowrap; }
+.cut-scroll { max-height: 470px; overflow: auto; border: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { .cut-body { animation: none; } .cut-caret { transition: none; } }
