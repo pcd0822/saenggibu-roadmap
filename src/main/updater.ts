@@ -2,10 +2,11 @@
 // 교사가 [지금 설치]를 누를 때만 설치 파일을 받아 크기·sha256 을 확인한 뒤 설치 프로그램을 띄우고 앱을 닫는다.
 // 학생 자료나 설정은 어디로도 보내지 않는다. 확인이 실패하면 조용히 넘어간다.
 import { createHash } from 'node:crypto'
-import { createWriteStream, mkdirSync, rmSync } from 'node:fs'
+import { createWriteStream, mkdirSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { launchWithRetry, sha256File } from './launch'
 import { app, ipcMain, shell, type BrowserWindow } from 'electron'
 import type { DatabaseSync } from 'node:sqlite'
 import { getSettings } from './db'
@@ -21,6 +22,8 @@ const ALLOWED_HOSTS = ['github.com', 'objects.githubusercontent.com', 'release-a
 const allowed = (u: string): boolean => {
   try {
     const url = new URL(u)
+    // 개발 중 가짜 릴리스로 끝까지 시험할 때만 이 PC 주소를 허락한다(설치본에서는 깃허브만)
+    if (!app.isPackaged && process.env.SGB_FAKE_UPDATE && url.hostname === '127.0.0.1') return true
     return url.protocol === 'https:' && ALLOWED_HOSTS.includes(url.hostname)
   } catch {
     return false
@@ -62,19 +65,32 @@ export function registerUpdater(db: DatabaseSync, win: () => BrowserWindow | nul
   })
   ipcMain.handle('update:cancel', () => ctl?.abort())
   ipcMain.handle('update:install', async () => {
+    if (ctl) return { ok: false, message: '이미 받는 중입니다.' }
     const a = info?.asset
     if (!a) return { ok: false, message: '설치 파일을 찾지 못했습니다. 브라우저로 받아 주세요.' }
     if (!allowed(a.url)) return { ok: false, message: '허용하지 않은 주소입니다.' }
     const dir = join(app.getPath('temp'), 'saenggibu-roadmap-update')
     mkdirSync(dir, { recursive: true })
-    const file = join(dir, a.name)
+    // 받을 때마다 새 하위 폴더에 둔다(지난 파일이 아직 붙잡혀 있어도 이름이 부딪히지 않게)
+    const sub = join(dir, String(Date.now()))
+    const file = join(sub, a.name)
+    const part = file + '.part'
+    // 지난번에 남은 파일(잘린 파일 포함)을 먼저 치운다
+    for (const n of readdirSync(dir)) {
+      try {
+        rmSync(join(dir, n), { force: true, recursive: true })
+      } catch {
+        // 아직 붙잡힌 파일은 건너뛴다(이번에는 .part 로 따로 받는다)
+      }
+    }
+    mkdirSync(sub, { recursive: true })
     ctl = new AbortController()
     try {
       const r = await fetch(a.url, { signal: ctl.signal, redirect: 'follow', headers: { 'User-Agent': 'saenggibu-roadmap' } })
       if (!r.ok || !r.body || !allowed(r.url)) throw new Error(`내려받지 못했습니다(${r.status})`)
       const total = Number(r.headers.get('content-length')) || a.size
       const hash = createHash('sha256')
-      const out = createWriteStream(file)
+      const out = createWriteStream(part)
       let received = 0
       let last = 0
       const reader = r.body.getReader()
@@ -89,17 +105,36 @@ export function registerUpdater(db: DatabaseSync, win: () => BrowserWindow | nul
           send('update:progress', { state: 'downloading', received, total } satisfies UpdateProgress)
         }
       }
-      await new Promise<void>((ok, bad) => out.end((e?: Error | null) => (e ? bad(e) : ok())))
+      // 'finish' 가 아니라 'close'(파일 핸들까지 닫힘)를 기다린 뒤에 이름을 바꾸고 실행한다
+      out.end()
+      await once(out, 'close')
       if (received !== a.size) throw new Error('받은 파일 크기가 맞지 않습니다')
       if (a.sha256 && hash.digest('hex') !== a.sha256) throw new Error('파일 확인값(sha256)이 맞지 않습니다')
+      renameSync(part, file)
+      // 디스크에 남은 파일을 한 번 더 확인한다(잘리거나 바뀐 파일을 실행하지 않게)
+      if (statSync(file).size !== a.size) throw new Error('저장된 파일 크기가 맞지 않습니다')
+      if (a.sha256 && (await sha256File(file)) !== a.sha256) throw new Error('저장된 파일 확인값(sha256)이 맞지 않습니다')
       send('update:progress', { state: 'starting' } satisfies UpdateProgress)
-      const child = spawn(file, [], { detached: true, stdio: 'ignore' })
-      child.unref()
+      // 윈도 보안 검사가 막 받은 exe 를 붙잡고 있으면 실행이 EBUSY 로 막힌다 → 1초 간격으로 다시, 끝내 막히면 탐색기 방식으로
+      await launchWithRetry(file, { fallback: (f) => shell.openPath(f) })
       setTimeout(() => app.quit(), 800)
       return { ok: true }
     } catch (e) {
-      rmSync(file, { force: true })
-      const message = ctl?.signal.aborted ? '멈췄습니다' : e instanceof Error ? e.message : String(e)
+      for (const f of [part, file]) {
+        try {
+          rmSync(f, { force: true })
+        } catch {
+          // 붙잡힌 파일은 다음에 받을 때 치운다
+        }
+      }
+      const code = (e as NodeJS.ErrnoException).code
+      const message = ctl?.signal.aborted
+        ? '멈췄습니다'
+        : code && ['EBUSY', 'EPERM', 'EACCES'].includes(code)
+          ? '설치 파일을 여는 것이 윈도에 막혔습니다. 브라우저로 받아 실행해 주세요.'
+          : e instanceof Error
+            ? e.message
+            : String(e)
       return { ok: false, message }
     } finally {
       ctl = null
